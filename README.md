@@ -1,63 +1,27 @@
 # IIITDM bWAPP Security Manuals
 
-Technical lab manuals prepared during an academic cybersecurity internship at **IIITDM Kancheepuram**. The documentation covers two Broken Authentication scenarios in the bWAPP (buggy web application) training environment.
+**Tharun Kumar S** · Cybersecurity internship · IIITDM Kancheepuram · December 2026
 
-## Manuals
+Two illustrated lab manuals explore what happens when a user signs in and signs out of bWAPP. Each compares the **Low**, **Medium** and **High** security levels and connects the observed behaviour to practical safeguards.
 
-### 1. Broken Authentication – Weak Passwords
-A technical walkthrough covering weak-password authentication, the lab environment, testing methodology, observed behaviour, security-level comparisons, impact, and mitigation guidance.
+## Read the manuals
 
-### 2. Broken Authentication – Logout Management
-A technical walkthrough covering insecure logout/session handling, HTTP request and response analysis, session invalidation checks, browser caching considerations, security-level comparisons, impact, and mitigation guidance.
+| Lab | Question | Read online | PDF |
+| --- | --- | --- | --- |
+| 01 · Weak Passwords | When does bWAPP accept a predictable password? | [Read manual](Weak-Passwords/README.md) | [48 pages](Weak-Passwords/PDF/Broken-Authentication-Weak-Passwords.pdf) |
+| 02 · Logout Management | Does logging out invalidate the session on the server? | [Read manual](Logout-Management/README.md) | [52 pages](Logout-Management/PDF/Broken-Authentication-Logout-Management.pdf) |
 
-## Documentation formats
+### Compare the findings
 
-Each manual is intended to be available in both formats:
+- **Weak Passwords** · [Results](Weak-Passwords/README.md#section-6) · [Mitigation](Weak-Passwords/README.md#section-8)
+- **Logout Management** · [Results](Logout-Management/README.md#section-6) · [Mitigation](Logout-Management/README.md#section-8)
 
-- **PDF** – downloadable, print-friendly reference.
-- **HTML** – browser-readable version with embedded screenshots and supporting visual evidence.
+## Lab environment
 
-## Lab environment and tools
+The manuals use Kali Linux and bee-box in Oracle VirtualBox. Burp Suite Community Edition captures browser traffic for comparison across security levels.
 
-The documented lab setup uses:
+> Use these exercises only in a controlled lab where you have permission to test. The findings describe the documented bWAPP configuration.
 
-- Oracle VirtualBox
-- Kali Linux
-- bee-box virtual machine
-- bWAPP
-- Burp Suite Community Edition
-- Firefox / Burp browser
-- Virtual machine network configuration for isolated lab connectivity
+## Offline reading
 
-## Repository structure
-
-```text
-.
-├── README.md
-├── Weak-Passwords/
-│   ├── PDF/
-│   │   └── Broken-Authentication-Weak-Passwords.pdf
-│   └── HTML/
-│       ├── index.html
-│       └── images/
-└── Logout-Management/
-    ├── PDF/
-    │   └── Broken-Authentication-Logout-Management.pdf
-    └── HTML/
-        ├── index.html
-        └── images/
-```
-
-## Intended use
-
-These manuals are provided for educational and authorized security-testing purposes in a controlled bWAPP lab. Use the procedures only in environments you own or have explicit permission to assess.
-
-The walkthroughs document lab observations and testing steps; they are not a guarantee that every deployment will behave identically. Results can vary with application configuration, browser behaviour, and security settings.
-
-## Credits and context
-
-Prepared as technical documentation during an internship at **IIITDM Kancheepuram**. The work focuses on documenting the vulnerability concepts, lab setup, testing process, evidence, and defensive recommendations.
-
----
-
-**Note:** Screenshots and other visual assets referenced by the HTML manuals should remain in their corresponding `HTML/images/` directories so that the pages render correctly.
+[Download both manuals and screenshots](https://github.com/tharunkumar-77/IIITDM-bWAPP-Security-Manuals/archive/refs/heads/main.zip), extract the ZIP, then open either manual’s `HTML/index.html` in a browser. Keep the adjacent `images` folder in place. On GitHub, use **Read manual** above for the formatted version.
