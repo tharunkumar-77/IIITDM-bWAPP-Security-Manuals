@@ -1,0 +1,857 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Broken Authentication - Weak Passwords</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="75545457-8171-825e-abd7-01a62068c185" class="page sans"><header><h1 class="page-title" dir="auto">Broken Authentication - Weak Passwords</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="1c945457-8171-839b-8337-0153f28a6bc8" class="" dir="auto"><strong>Technical Lab Manual and Security Assessment</strong></h2><p id="28145457-8171-8392-b009-81a0f7c0ac6b" class="" dir="auto"><strong>Category:</strong> Broken Authentication</p><p id="26f45457-8171-8336-9e1d-01edd2f96cc1" class="" dir="auto"><strong>Vulnerability:</strong> Weak Password Authentication</p><p id="f5945457-8171-83f0-bb49-01a442eee43d" class="" dir="auto"><strong>Target Application:</strong> bWAPP (Buggy Web Application)</p><p id="6ff45457-8171-8333-ae2e-011457e7df97" class="" dir="auto"><strong>Lab Environment:</strong> Kali Linux, Bee-Box and Oracle VirtualBox</p><p id="e4745457-8171-83dc-952b-014c988f8bce" class="" dir="auto"><strong>Internship Organization:</strong> IIITDM Kancheepuram</p><p id="0e445457-8171-8239-9f7d-01e8d590ec55" class="" dir="auto"><strong>Prepared by:</strong> Tharun Kumar S</p><p id="4d245457-8171-838d-81af-81a5a4fd98a7" class="" dir="auto"><strong>Document Date:</strong> December 2026</p><p id="43545457-8171-804c-840d-d095c488f91b" class="" dir="auto">
+</p><h1 id="9f945457-8171-826a-a3b7-014fb945f858" class="" dir="auto"><strong>1. Introduction</strong></h1><p id="99a45457-8171-8285-b795-81bc4f129e7d" class="" dir="auto">Authentication is a fundamental security mechanism that protects web applications from unauthorized access. Weak password authentication occurs when applications allow predictable or easily guessable credentials, potentially exposing user accounts to security threats.</p><p id="6fa45457-8171-8209-aad8-81aab4ae8593" class="" dir="auto">This manual focuses on <strong>Broken Authentication - Weak Passwords</strong>, demonstrated using the deliberately vulnerable bWAPP (Buggy Web Application) environment.</p><p id="d7045457-8171-8281-b7a8-81a81025b54c" class="" dir="auto">The practical assessment uses <strong>Kali Linux</strong> as the testing machine and <strong>Bee-Box</strong> as the vulnerable target, both running through Oracle VirtualBox. Burp Suite is used to inspect HTTP authentication requests and analyze server responses.</p><p id="90345457-8171-824e-8ad2-81faee6b5e70" class="" dir="auto">The assessment examines authentication behavior under three security configurations:</p><ul id="b4b45457-8171-837c-8932-81bd48d02fe9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Low Security Level</li></ul><ul id="ea745457-8171-83ba-b7cc-81da45e415ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Medium Security Level</li></ul><ul id="abc45457-8171-823d-88a0-812579a4d39d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">High Security Level</li></ul><p id="97d45457-8171-82b2-8713-01f19dd6d3ab" class="" dir="auto">The objective is to evaluate authentication weaknesses, compare security-level responses, and identify suitable prevention techniques. All testing is conducted within an isolated, authorized educational laboratory environment.</p><p id="88a45457-8171-832d-bc0a-8147cdfd6a7c" class="" dir="auto">
+</p><h1 id="d1145457-8171-827a-97bb-0144bc929fc9" class="" dir="auto"><strong>2. Vulnerability Overview</strong></h1><h2 id="43545457-8171-81d4-abc8-cb6bb1ecf2c2" class="" dir="auto">2.1 What is Broken Authentication?</h2><p id="43545457-8171-8170-8bae-c57f52813344" class="" dir="auto">Broken Authentication occurs when weaknesses in an application&#x27;s authentication mechanisms allow unauthorized users to gain access to protected accounts or resources.</p><p id="43545457-8171-812d-a359-d9a9740fd827" class="" dir="auto">Such weaknesses may involve predictable credentials, insecure session handling, or insufficient login protection.</p><h2 id="43545457-8171-81fc-8d68-f404de880a8f" class="" dir="auto">2.2 What is Weak Password Authentication?</h2><p id="43545457-8171-8164-9034-e16c34ee8151" class="" dir="auto">Weak Password Authentication occurs when an application accepts simple, commonly used, or easily guessable passwords.</p><p id="43545457-8171-81e8-8aad-ef28f6404f5b" class="" dir="auto">Attackers may exploit these weaknesses through password guessing or automated login attempts to gain unauthorized access.</p><h2 id="43545457-8171-8100-9913-dd9aca3f6a3b" class="" dir="auto">2.3 Why Does This Vulnerability Occur?</h2><p id="43545457-8171-8112-8e3e-ee87aa121e58" class="" dir="auto">This vulnerability primarily results from inadequate password security policies and insufficient authentication controls.</p><p id="43545457-8171-8180-8d10-cb5fa42a4247" class="" dir="auto">Common causes include:</p><ul id="43545457-8171-81a2-a5c3-dacae36fbacd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Weak Password Policies:</strong> Allowing simple passwords such as <code>123456</code>, <code>password</code>, or <code>test</code>.</li></ul><ul id="43545457-8171-818e-8b81-f481ccc6c5e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Lack of Password Validation:</strong> Failing to reject commonly used or compromised passwords.</li></ul><ul id="43545457-8171-8137-88bb-f2fbbab94e7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Insufficient Login Protection:</strong> Missing rate limiting or restrictions on repeated login attempts.</li></ul><ul id="43545457-8171-81f7-bf9c-e7ab38a1cf85" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Default Credentials:</strong> Retaining predictable usernames and passwords.</li></ul><h2 id="43545457-8171-814d-b804-d8b599c740ab" class="" dir="auto">2.4 Potential Impact</h2><p id="43545457-8171-81aa-ac8c-f3a58fac542d" class="" dir="auto">Weak password authentication may result in:</p><ul id="43545457-8171-8175-9e52-c23efcf3d372" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Unauthorized Access:</strong> Attackers gaining access to user accounts.</li></ul><ul id="43545457-8171-8162-a798-de678496573e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Account Compromise:</strong> Unauthorized control over authenticated sessions.</li></ul><ul id="43545457-8171-8131-bd63-f3918cccbfe8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Sensitive Data Exposure:</strong> Disclosure of confidential user information.</li></ul><ul id="43545457-8171-812a-a80c-f288c5fec3c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Data Manipulation:</strong> Unauthorized modification or deletion of application data.</li></ul><p id="43545457-8171-81a7-ae26-cd663017a83a" class="" dir="auto">The actual impact depends on the compromised account&#x27;s permissions and the application&#x27;s security controls.</p><p id="53445457-8171-82de-8d39-81931f4eae2c" class="" dir="auto">
+</p><h1 id="43545457-8171-810a-ad6d-c98e0925b572" class="" dir="auto"><strong>3. Objectives and Scope</strong></h1><h2 id="43545457-8171-813f-981b-d6798cf611aa" class="" dir="auto">3.1 Objectives</h2><p id="43545457-8171-8128-b516-c9616630a925" class="" dir="auto">The primary objectives of this security assessment are:</p><ol type="1" id="43545457-8171-8110-8ed1-c65adaada714" class="numbered-list" start="1" dir="auto"><li>To understand weak password authentication and its security risks.</li></ol><ol type="1" id="43545457-8171-813b-ab77-fd2bffcc839f" class="numbered-list" start="2" dir="auto"><li>To configure a vulnerable testing environment using Kali Linux, Bee-Box, and bWAPP.</li></ol><ol type="1" id="43545457-8171-81a7-aa9a-c8920b7f6d33" class="numbered-list" start="3" dir="auto"><li>To test authentication behavior across Low, Medium, and High security levels.</li></ol><ol type="1" id="43545457-8171-815a-9fd8-d44bc7ee3071" class="numbered-list" start="4" dir="auto"><li>To inspect HTTP login requests and server responses using Burp Suite.</li></ol><ol type="1" id="43545457-8171-8168-bdbb-f2babaeda5da" class="numbered-list" start="5" dir="auto"><li>To compare authentication results and identify appropriate mitigation techniques.</li></ol><h2 id="43545457-8171-81ab-a8dd-f575a664f753" class="" dir="auto">3.2 Scope of Assessment</h2><p id="43545457-8171-812f-926a-d454468e4e36" class="" dir="auto">This assessment focuses on the Broken Authentication - Weak Passwords vulnerability in bWAPP.</p><p id="43545457-8171-814c-9f13-d512dddaa4fd" class="" dir="auto">The assessment includes:</p><ul id="43545457-8171-811a-97ad-df621a93fb8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Testing predictable credentials under different security configurations.</li></ul><ul id="43545457-8171-81cf-a386-fd692b95467e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Capturing and analyzing authentication requests.</li></ul><ul id="43545457-8171-81ca-b429-e38c7770c4c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Comparing server responses across security levels.</li></ul><ul id="43545457-8171-81e1-9b8c-f7822d472da3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Documenting findings using screenshots and observations.</li></ul><h2 id="43545457-8171-81dd-86fe-f50b2d7a7e5f" class="" dir="auto">3.3 Testing Environment and Limitations</h2><p id="43545457-8171-819d-8983-cdbeb18460bf" class="" dir="auto">The assessment is conducted within an isolated educational laboratory using Kali Linux and Bee-Box through Oracle VirtualBox.</p><p id="43545457-8171-8102-8bfb-f3e88b2c8546" class="" dir="auto">Testing is restricted to the deliberately vulnerable bWAPP application. The findings represent observed authentication behavior and do not establish the overall security of the application.</p><h1 id="db745457-8171-830d-ba9b-017eb67ada1d" class="" dir="auto"><strong>4. Lab Setup and Software Installation</strong></h1><h2 id="d9745457-8171-83b0-8a48-012db083b2e2" class="" dir="auto">4.1 Software Requirements</h2><p id="83b45457-8171-82b8-b5eb-019a67d50330" class="" dir="auto">The following software and tools are used to perform the Broken Authentication - Weak Passwords experiment.</p><table id="83e45457-8171-8277-89a2-013142490ded" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="43545457-8171-8154-bdee-ce4538107a8c" dir="ltr"><th id="jfog" class="simple-table-header-color simple-table-header">Software / Tool</th><th id="Z@eG" class="simple-table-header-color simple-table-header">Purpose</th><th id="eu&gt;n" class="simple-table-header-color simple-table-header">Download Link</th></tr></thead><tbody><tr id="43545457-8171-8126-bb7f-e87599d9ed82" dir="ltr"><td id="jfog" class="">Oracle VirtualBox</td><td id="Z@eG" class="">Runs the testing and vulnerable target virtual machines.</td><td id="eu&gt;n" class=""><a href="https://www.virtualbox.org/wiki/Downloads">VirtualBox Downloads</a></td></tr><tr id="43545457-8171-81b0-b0a6-db6bc42baaf3" dir="ltr"><td id="jfog" class="">Kali Linux (Prebuilt VirtualBox Image)</td><td id="Z@eG" class="">Security testing machine used to access bWAPP and run Burp Suite.</td><td id="eu&gt;n" class=""><a href="https://www.kali.org/get-kali/#kali-virtual-machines">Kali Pre-built VMs</a></td></tr><tr id="43545457-8171-81da-b4d0-ea76f7fd597b" dir="ltr"><td id="jfog" class="">Bee-Box v1.6 (bWAPP)</td><td id="Z@eG" class="">Deliberately vulnerable target machine hosting bWAPP.</td><td id="eu&gt;n" class=""><a href="https://sourceforge.net/projects/bwapp/files/bee-box/">Bee-Box Download</a></td></tr></tbody></table><h2 id="82a45457-8171-8331-90fd-8134ac084d80" class="" dir="auto">4.2 Downloading the Required Software</h2><h3 id="0a145457-8171-8371-871c-814d0fcb39b4" class="" dir="auto"><strong>Step 1: Download and Install Oracle VirtualBox</strong></h3><ol type="1" id="b5545457-8171-8200-8c62-01cfead4ff44" class="numbered-list" start="1" dir="auto"><li>Visit the <a href="https://www.virtualbox.org/wiki/Downloads">official VirtualBox download page</a>.</li></ol><ol type="1" id="13645457-8171-82ad-b5c6-010ebd704a5b" class="numbered-list" start="2" dir="auto"><li>Under <strong>VirtualBox Platform Packages</strong>, select <strong>Windows hosts</strong>.</li></ol><ol type="1" id="8cd45457-8171-83b8-b58d-8155defc56d5" class="numbered-list" start="3" dir="auto"><li>Download the installer and follow the setup wizard to install VirtualBox.</li></ol><ol type="1" id="a4645457-8171-8325-b69d-81ce0a843f5c" class="numbered-list" start="4" dir="auto"><li>Launch Oracle VirtualBox and verify that the VirtualBox Manager opens.</li></ol><figure id="43545457-8171-8047-8610-c73789e36621" class="image" data-notion-image="images/image.png" dir="ltr"><a href="images/image.png"><img style="width:703.96875px" src="images/image.png"/></a></figure><div dir="auto"></div><div dir="auto"><figure id="43745457-8171-805a-9c40-eddb95278a7d" class="image" style="text-align:center" data-notion-image="images/image%201.png" dir="ltr"><a href="images/image%201.png"><img style="width:480px" src="images/image%201.png"/></a></figure></div><div dir="auto"><figure id="43745457-8171-80c3-abb4-d17bc6150588" class="image" style="text-align:center" data-notion-image="images/image%202.png" dir="ltr"><a href="images/image%202.png"><img style="width:474.01043701171875px" src="images/image%202.png"/></a></figure></div><div dir="auto"><figure id="43745457-8171-8075-9852-c85e6d012f0c" class="image" style="text-align:center" data-notion-image="images/image%203.png" dir="ltr"><a href="images/image%203.png"><img style="width:474.01043701171875px" src="images/image%203.png"/></a></figure></div><figure id="43745457-8171-80f0-984b-c79f3ebd845b" class="image" data-notion-image="images/image%204.png" dir="ltr"><a href="images/image%204.png"><img style="width:471.0069580078125px" src="images/image%204.png"/></a></figure><div dir="auto"><figure id="43745457-8171-8055-98f3-d740bfba2d05" class="image" style="text-align:center" data-notion-image="images/image%205.png" dir="ltr"><a href="images/image%205.png"><img style="width:476.0069580078125px" src="images/image%205.png"/></a></figure></div><p id="43745457-8171-80ae-bac4-fc444ef855f3" class="" dir="auto">
+</p><p id="43745457-8171-807c-bcef-c15ce2533b86" class="" dir="auto"><em>Figure 4.1: Downloading and installing Oracle VirtualBox.</em></p><h3 id="49945457-8171-82a0-b565-8157c3b189df" class="" dir="auto"><strong>Step 2: Download the Prebuilt Kali Linux VirtualBox Image</strong></h3><ol type="1" id="0e645457-8171-832f-b8e9-8147d3338d63" class="numbered-list" start="1" dir="auto"><li>Visit <a href="https://www.kali.org/get-kali/#kali-virtual-machines">Kali Linux – Pre-built Virtual Machines</a>.</li></ol><ol type="1" id="43545457-8171-8152-b5ec-f346c83e9739" class="numbered-list" start="2" dir="auto"><li>Select the <strong>VirtualBox</strong> option for the <strong>64-bit (AMD64)</strong> architecture.</li></ol><ol type="1" id="43545457-8171-81ff-a2a6-f9a3dd8350b8" class="numbered-list" start="3" dir="auto"><li>Download the compressed virtual machine archive (<code>.7z</code>).</li></ol><ol type="1" id="43545457-8171-8117-a76e-d496e3c2418d" class="numbered-list" start="4" dir="auto"><li>An installer ISO is <strong>not</strong> required because the downloaded image is already configured for VirtualBox.</li></ol><figure id="43545457-8171-8009-b1c9-f9baa2c02fd4" class="image" data-notion-image="images/image%206.png" dir="ltr"><a href="images/image%206.png"><img style="width:703.96875px" src="images/image%206.png"/></a></figure><p id="85045457-8171-8306-baef-0172f77e1da5" class="" dir="auto"><em>Figure 4.2: Downloading the prebuilt Kali Linux VirtualBox image.</em></p><p id="43545457-8171-807c-b46c-d23f5ec3ecb9" class="" dir="auto">
+</p><h3 id="88245457-8171-83d4-ba63-816bb0081ec1" class="" dir="auto"><strong>Step 3: Download the Bee-Box Virtual Machine</strong></h3><ol type="1" id="7ee45457-8171-82fe-8b56-810e4b2520ea" class="numbered-list" start="1" dir="auto"><li>Visit the <a href="https://sourceforge.net/projects/bwapp/files/bee-box/">Bee-Box download page</a>.</li></ol><ol type="1" id="54845457-8171-82a7-8b9c-01e0b5c654a0" class="numbered-list" start="2" dir="auto"><li>Download <code>bee-box_v1.6.7z</code>, which contains the vulnerable bWAPP environment.</li></ol><ol type="1" id="a9e45457-8171-82c3-9a33-813e477618a0" class="numbered-list" start="3" dir="auto"><li>Keep the archive ready for the Bee-Box configuration steps.</li></ol><figure id="43545457-8171-8092-bff6-e49779a60f2a" class="image" data-notion-image="images/image%207.png" dir="ltr"><a href="images/image%207.png"><img style="width:703.96875px" src="images/image%207.png"/></a></figure><p id="66745457-8171-8279-92b2-01e84717a282" class="" dir="auto"><em>Figure 4.3: Downloading the Bee-Box virtual machine archive.</em></p><h2 id="43545457-8171-8185-9c5f-f740381c9270" class="" dir="auto">4.3 Kali Linux Virtual Machine Setup</h2><h3 id="43545457-8171-810d-92dc-e0ae593bd32b" class="" dir="auto"><strong>Step 4: Extract the Kali Virtual Machine Archive</strong></h3><ol type="1" id="5ea45457-8171-8334-9397-015097e37f8f" class="numbered-list" start="1" dir="auto"><li>Open the folder containing the downloaded Kali Linux <code>.7z</code> archive.</li></ol><ol type="1" id="c6b45457-8171-8223-b924-01c8be22a333" class="numbered-list" start="2" dir="auto"><li>Right-click the archive and extract it using <strong>7-Zip</strong> or another compatible extractor.</li></ol><ol type="1" id="b0545457-8171-82c0-b45b-014acbbab83a" class="numbered-list" start="3" dir="auto"><li>Open the extracted folder and locate the <code>.vbox</code> VirtualBox machine configuration file and its associated virtual disk.</li></ol><ol type="1" id="b6245457-8171-82d1-a2e0-01b6049b3e41" class="numbered-list" start="4" dir="auto"><li>Keep all extracted machine files together in the same folder.</li></ol><div dir="auto"><figure id="43745457-8171-8087-8ae3-dcd9a83855da" class="image" data-notion-image="images/image%208.png" dir="ltr"><a href="images/image%208.png"><img style="width:704.0104370117188px" src="images/image%208.png"/></a></figure></div><figure id="43545457-8171-80d3-a031-dceb03ca4c85" class="image" data-notion-image="images/image%209.png" dir="ltr"><a href="images/image%209.png"><img style="width:703.984375px" src="images/image%209.png"/></a></figure><p id="ec845457-8171-8352-87c0-01d3f7023a4c" class="" dir="auto"><em>Figure 4.4: Extracting the Kali Linux VirtualBox machine files.</em></p><p id="43545457-8171-802b-8795-e9c879f2b36e" class="" dir="auto">
+</p><h3 id="c9745457-8171-822b-ac7e-81c0a1d78967" class="" dir="auto"><strong>Step 5: Add the Existing Kali Machine to VirtualBox</strong></h3><ol type="1" id="e2e45457-8171-83de-b0b3-018ab3deadda" class="numbered-list" start="1" dir="auto"><li>Open <strong>Oracle VirtualBox Manager</strong>.</li></ol><ol type="1" id="43545457-8171-81b6-b558-fa73fa2c521b" class="numbered-list" start="2" dir="auto"><li>Select <strong>Machine → Add</strong> (or use the available Add option).</li></ol><ol type="1" id="7a645457-8171-83cf-b4c6-01307807adbe" class="numbered-list" start="3" dir="auto"><li>Browse to the extracted Kali folder and select the <code>.vbox</code> file.</li></ol><ol type="1" id="24345457-8171-8349-a892-0175cd6075af" class="numbered-list" start="4" dir="auto"><li>Confirm that the Kali Linux machine now appears in VirtualBox Manager.</li></ol><figure id="43545457-8171-805d-8212-ca55e3c309d5" class="image" data-notion-image="images/image%2010.png" dir="ltr"><a href="images/image%2010.png"><img style="width:703.9931030273438px" src="images/image%2010.png"/></a></figure><figure id="43545457-8171-8055-99b9-ed840f73c8a1" class="image" data-notion-image="images/image%2011.png" dir="ltr"><a href="images/image%2011.png"><img style="width:703.9931030273438px" src="images/image%2011.png"/></a></figure><p id="1a345457-8171-8381-a3be-012dfc6e9157" class="" dir="auto"><em>Figure 4.5: Registering the existing Kali Linux virtual machine in VirtualBox.</em></p><p id="43545457-8171-80f6-96c9-c2f1cf028743" class="" dir="auto">
+</p><h3 id="98545457-8171-83cc-8802-819a64140a1c" class="" dir="auto"><strong>Step 6: Review Kali Virtual Machine Settings</strong></h3><ol type="1" id="3f145457-8171-83e4-be95-81fc1fbe3f65" class="numbered-list" start="1" dir="auto"><li>Select the Kali Linux machine in VirtualBox and open <strong>Settings</strong>.</li></ol><ol type="1" id="fa445457-8171-8351-8f84-014c6d819bea" class="numbered-list" start="2" dir="auto"><li>Under <strong>System</strong>, allocate approximately <strong>4096 MB (4 GB) RAM</strong> and <strong>2 virtual CPUs</strong>, if supported by the host computer.</li></ol><ol type="1" id="fbc45457-8171-82f0-bf4b-01271a64dbd1" class="numbered-list" start="3" dir="auto"><li>Under <strong>Display</strong>, verify the graphics settings and adjust video memory if necessary.</li></ol><ol type="1" id="43545457-8171-8159-9700-cfe343221748" class="numbered-list" start="4" dir="auto"><li>Do not create a new virtual hard disk or attach an installer ISO; the prebuilt machine already includes its virtual disk.</li></ol><ol type="1" id="43545457-8171-81e3-8ca9-e84d9420f071" class="numbered-list" start="5" dir="auto"><li>Save the configuration.</li></ol><figure id="43545457-8171-8057-ae13-c4e1a085bcc4" class="image" data-notion-image="images/image%2012.png" dir="ltr"><a href="images/image%2012.png"><img style="width:672px" src="images/image%2012.png"/></a></figure><figure id="43545457-8171-8046-90e2-cd6c642134fb" class="image" data-notion-image="images/image%2013.png" dir="ltr"><a href="images/image%2013.png"><img style="width:703.9931030273438px" src="images/image%2013.png"/></a></figure><figure id="43545457-8171-8037-8faa-d17e1ca4ee99" class="image" data-notion-image="images/image%2014.png" dir="ltr"><a href="images/image%2014.png"><img style="width:384px" src="images/image%2014.png"/></a></figure><p id="9a145457-8171-8298-9a22-81b019ee0108" class="" dir="auto"><em>Figure 4.6: Reviewing the hardware allocation of the prebuilt Kali machine.</em></p><p id="43545457-8171-8092-93c4-cdb01ef0de78" class="" dir="auto">
+</p><h3 id="01545457-8171-830c-b2b1-01ad93be53a5" class="" dir="auto"><strong>Step 7: Start Kali Linux and Sign In</strong></h3><ol type="1" id="8d545457-8171-82e1-b14d-8131f105e4e7" class="numbered-list" start="1" dir="auto"><li>In VirtualBox Manager, select the registered Kali Linux machine and click <strong>Start</strong>.</li></ol><ol type="1" id="8ff45457-8171-83d3-8010-01685f3067dd" class="numbered-list" start="2" dir="auto"><li>Allow Kali Linux to boot to the login screen.</li></ol><ol type="1" id="15b45457-8171-825e-9a0c-014bf608f219" class="numbered-list" start="3" dir="auto"><li>Sign in using the default credentials supplied with the official prebuilt image: username <code>kali</code> and password <code>kali</code>.</li></ol><ol type="1" id="cb145457-8171-82ea-9270-013fa0a53231" class="numbered-list" start="4" dir="auto"><li>Verify that the Kali Linux desktop loads successfully.</li></ol><figure id="43545457-8171-802e-838e-f296909a62b2" class="image" data-notion-image="images/image%2015.png" dir="ltr"><a href="images/image%2015.png"><img style="width:704.0104370117188px" src="images/image%2015.png"/></a></figure><p id="09f45457-8171-83bd-b7d6-013c4b5909f6" class="" dir="auto"><em>Figure 4.7: Successfully starting the prebuilt Kali Linux virtual machine.</em></p><p id="43545457-8171-8000-85fa-dcedb0a0f038" class="" dir="auto">
+</p><h3 id="15445457-8171-8278-8cf6-8178443cbe8c" class="" dir="auto"><strong>Step 8: Verify Kali Linux Network Interfaces</strong></h3><ol type="1" id="90845457-8171-82b2-943d-01e7039aef18" class="numbered-list" start="1" dir="auto"><li>Open the Kali Linux terminal using <code>Ctrl + Alt + T</code>.</li></ol><ol type="1" id="51245457-8171-8318-aacf-01035f4d153b" class="numbered-list" start="2" dir="auto"><li>Run <code>ip a</code> to view the available network interfaces and assigned IP addresses.</li></ol><ol type="1" id="db345457-8171-8299-b265-81f543c60815" class="numbered-list" start="3" dir="auto"><li>Record the displayed interface information. Connectivity with Bee-Box will be verified after both virtual machines are configured.</li></ol><figure id="43545457-8171-801f-a689-d9b019f6637d" class="image" data-notion-image="images/image%2016.png" dir="ltr"><a href="images/image%2016.png"><img style="width:704.0104370117188px" src="images/image%2016.png"/></a></figure><p id="38845457-8171-83f2-a360-01324d56158f" class="" dir="auto"><em>Figure 4.8: Viewing Kali Linux network interfaces and IP addresses.</em></p><p id="43545457-8171-8097-80c2-dff531ed366c" class="" dir="auto">
+</p><h2 id="28145457-8171-82a0-bb2a-8171c0b0f3f7" class="" dir="auto">4.4 Bee-Box Virtual Machine Setup</h2><h3 id="33545457-8171-83e8-aba5-013e05fd6811" class="" dir="auto"><strong>Step 9: Extract the Bee-Box Virtual Machine Files</strong></h3><ul id="39a45457-8171-82de-a28c-81d9feb9a5e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the <strong>Downloads</strong> folder and locate the downloaded <code>bee-box_v1.6.7z</code> archive.</li></ul><ul id="00245457-8171-83ce-857b-017cce6ca7f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Right-click the archive and select <strong>Extract to &quot;bee-box_v1.6&quot;</strong> using WinRAR, 7-Zip, or any compatible extraction software.</li></ul><ul id="89845457-8171-82f0-a04b-0168a2067b44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wait for the extraction process to complete.</li></ul><ul id="d4745457-8171-835d-9643-0126644aaf99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the extracted folder and locate the <code>bee-box.vmdk</code> virtual disk file.</li></ul><ul id="33c45457-8171-83a6-961d-015c84fff96f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Keep all extracted files in the same folder, including the numbered VMDK disk segments.</li></ul><div dir="auto"><figure id="43745457-8171-800e-ab00-cffda40dfd13" class="image" data-notion-image="images/image%2017.png" dir="ltr"><a href="images/image%2017.png"><img style="width:703.9931030273438px" src="images/image%2017.png"/></a></figure></div><figure id="00f45457-8171-8388-a92c-01287c5cca00" class="image" data-notion-image="images/b5fb19e1-69b7-4e73-ba8f-88946d1318b3.png" dir="ltr"><a href="images/b5fb19e1-69b7-4e73-ba8f-88946d1318b3.png"><img style="width:527.5440976933514px" src="images/b5fb19e1-69b7-4e73-ba8f-88946d1318b3.png"/></a></figure><p id="72245457-8171-8204-ac59-011b5ce07199" class="" dir="auto"><em>Figure 4.9: Extracting the bee-box archive and locating the virtual hard disk for VirtualBox.</em></p><p id="a7545457-8171-826a-a429-8156818e1c3b" class="" dir="auto">
+</p><h3 id="04445457-8171-83c5-b657-015a236df48d" class="" dir="auto"><strong>Step 10: Create a New Virtual Machine for Bee-Box</strong></h3><ul id="7e845457-8171-83b8-8a21-81f38941378c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <strong>Oracle VirtualBox</strong> on the Windows laptop.</li></ul><ul id="55f45457-8171-8238-ae9d-01a25e1ab068" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>New</strong> button to create a virtual machine.</li></ul><ul id="faf45457-8171-8222-82a0-81fb84c6c1be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>bee-box</code> as the virtual machine name.</li></ul><ul id="00d45457-8171-82e6-83a1-01f62646c0d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>Linux</strong> as the operating system.</li></ul><ul id="50e45457-8171-83fa-8064-01c65f598a64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Set <strong>OS Distribution</strong> to <strong>Ubuntu</strong> and <strong>OS Version</strong> to <strong>Ubuntu (64-bit)</strong>.</li></ul><ul id="5cd45457-8171-82d6-a2e0-016db8658e70" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Leave the <strong>ISO Image</strong> field empty and click <strong>Next</strong> to continue.</li></ul><figure id="82145457-8171-83c3-8ae9-01a02e0752c0" class="image" data-notion-image="images/image%2018.png" dir="ltr"><a href="images/image%2018.png"><img style="width:703.9931030273438px" src="images/image%2018.png"/></a></figure><p id="f2945457-8171-82b3-b359-01cd05cadeee" class="" dir="auto"><em>Figure 4.10: Creating a new bee-box virtual machine in Oracle VirtualBox.</em></p><p id="b9345457-8171-8267-aba2-81fc7f5ffa32" class="" dir="auto">
+</p><h3 id="68f45457-8171-82d8-bb81-01669c38f00d" class="" dir="auto"><strong>Step 11: Configure Bee-Box Virtual Machine Hardware</strong></h3><ul id="35c45457-8171-8201-b22f-0106c7347944" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In the <strong>Hardware</strong> configuration window, set <strong>Base Memory</strong> to <code>2048 MB (2 GB)</code> or higher, depending on the available system RAM.</li></ul><ul id="10f45457-8171-8336-8f31-8108d7d0d92d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Leave <strong>Enable EFI</strong> unchecked.</li></ul><ul id="08745457-8171-82d7-96f9-015ead3f6bd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Next</strong> to proceed to the virtual hard disk configuration.</li></ul><figure id="7d045457-8171-827f-be5c-0149ceb4e78e" class="image" data-notion-image="images/image%2019.png" dir="ltr"><a href="images/image%2019.png"><img style="width:704.0104370117188px" src="images/image%2019.png"/></a></figure><p id="30545457-8171-8308-88e4-818513e27b4b" class="" dir="auto"><em>Figure 4.11: Allocating RAM and CPU resources for the bee-box virtual machine.</em></p><p id="fd945457-8171-82b3-a542-01fb05c039c2" class="" dir="auto">
+</p><h3 id="9f745457-8171-83f5-8e5b-016eebd36692" class="" dir="auto"><strong>Step 12: Attach the Existing Bee-Box Virtual Hard Disk</strong></h3><ul id="57e45457-8171-8374-81eb-8191d540321a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select the <strong>bee-box</strong> virtual machine and click <strong>Settings → Storage</strong>.</li></ul><ul id="57945457-8171-830f-839d-81ff611519c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Under <strong>Controller: SATA</strong>, click the <strong>Add Hard Disk (+)</strong> icon and select <strong>Choose a Disk File</strong>.</li></ul><ul id="6c445457-8171-831e-b7b9-01026c968364" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Browse to the extracted bee-box folder and select the main <code>bee-box.vmdk</code> file (approximately 1 KB).</li></ul><ul id="dd645457-8171-837d-b95c-8153fb7c49d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Open → Choose → OK</strong> to attach the disk.</li></ul><figure id="d1445457-8171-82ab-9b6e-8186169b9922" class="image" data-notion-image="images/image%2020.png" dir="ltr"><a href="images/image%2020.png"><img style="width:703.9931030273438px" src="images/image%2020.png"/></a></figure><figure id="2bd45457-8171-827b-ba60-81128c187f9e" class="image" data-notion-image="images/5310073a-ccde-4118-981a-f155deebbc35.png" dir="ltr"><a href="images/5310073a-ccde-4118-981a-f155deebbc35.png"><img style="width:426.8346456692913px" src="images/5310073a-ccde-4118-981a-f155deebbc35.png"/></a></figure><figure id="9b145457-8171-839d-adb6-01451749c340" class="image" data-notion-image="images/image%2021.png" dir="ltr"><a href="images/image%2021.png"><img style="width:703.9931030273438px" src="images/image%2021.png"/></a></figure><p id="22045457-8171-83dc-8836-01e32ec87d87" class="" dir="auto"><em>Figure 4.12: Attaching the existing bee-box virtual hard disk through VirtualBox Storage settings.</em></p><p id="51445457-8171-8370-a298-81dbac2ade49" class="" dir="auto">
+</p><h3 id="21e45457-8171-837f-96dd-81f87c1205a4" class="" dir="auto"><strong>Step 13: Start the Bee-Box Virtual Machine</strong></h3><ul id="b3845457-8171-83a0-840c-01e1066cc9c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Oracle VirtualBox Manager</strong>, select the <strong>bee-box</strong> virtual machine.</li></ul><ul id="93745457-8171-83e3-8392-010e04fa3a46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify that <code>bee-box.vmdk</code> is attached under <strong>Storage → SATA Port 0</strong>.</li></ul><ul id="67545457-8171-8322-a74a-01af8a08cc2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the green <strong>Start</strong> button to boot bee-box.</li></ul><ul id="47645457-8171-833f-ae0f-01c332d723c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wait for the Ubuntu desktop or login screen to appear.</li></ul><figure id="62445457-8171-82e0-95a2-01383c939063" class="image" data-notion-image="images/image%2022.png" dir="ltr"><a href="images/image%2022.png"><img style="width:704.0104370117188px" src="images/image%2022.png"/></a></figure><p id="c0545457-8171-8318-ae5b-016874ebb677" class="" dir="auto"><em>Figure 4.13: Starting the bee-box virtual machine and accessing its Ubuntu desktop.</em></p><p id="03145457-8171-8347-aad5-81b8dd0f6b5b" class="" dir="auto">
+</p><h2 id="43545457-8171-81dd-8569-e43845d52539" class="" dir="auto">4.5 Network Configuration and Connectivity</h2><h3 id="80445457-8171-8326-9b7d-81f2d7533af8" class="" dir="auto"><strong>Step 14: Configure Network Adapters for Kali Linux and Bee-Box</strong></h3><ul id="43745457-8171-80c0-a50e-e36139ff72de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Shut down both <strong>Kali Linux</strong> and <strong>bee-box</strong> virtual machines.</li></ul><ul id="43745457-8171-805a-b633-e9bde6b6616e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In VirtualBox Manager, select <strong>Kali_linux</strong> and click <strong>Settings → Network → Adapter 1</strong>.</li></ul><ul id="43745457-8171-80d1-a2dc-c027241bb57d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Change <strong>Attached to</strong> from <code>NAT</code> to <strong>Bridged Adapter</strong> </li></ul><ul id="43745457-8171-803a-b096-e95feeba2e17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>OK</strong> to save the configuration.</li></ul><ul id="43745457-8171-80db-8c0e-d6783d40670e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Repeat the same steps for <strong>bee-box</strong>, selecting the <strong>same physical network interface</strong>.</li></ul><figure id="43745457-8171-8001-8f81-e16d82cba4c2" class="image" data-notion-image="images/image%2023.png" dir="ltr"><a href="images/image%2023.png"><img style="width:528px" src="images/image%2023.png"/></a></figure><p id="4f745457-8171-820f-94d6-81f39e1992ad" class="" dir="auto"><em>Figure 4.14: Configuring Kali Linux and bee-box to communicate through the same network.</em></p><p id="7fb45457-8171-8347-a5d7-01f06c7241f8" class="" dir="auto">
+</p><h3 id="4a445457-8171-833b-8eb1-01b2c9a369b7" class="" dir="auto"><strong>Step 15: Verify IP Addresses and Network Connectivity</strong></h3><ul id="47d45457-8171-8360-9266-010e12bd0ccf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Start both <strong>Kali Linux</strong> and <strong>bee-box</strong> virtual machines.</li></ul><ul id="09c45457-8171-829b-8920-810c9f976f69" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the terminal in Kali Linux and run <code>ip a</code> to check its IP address.</li></ul><ul id="88345457-8171-82c1-bc6d-81ab73afcc6c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the terminal in bee-box and run <code>ifconfig</code> to check its IP address.</li></ul><ul id="20f45457-8171-8382-846e-8199cb311a61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ensure both machines are connected to the same network, with IP addresses in the same subnet (e.g., Kali: <code>192.168.56.101</code>, bee-box: <code>192.168.56.102</code>). The IP addresses may vary depending on the network configuration.</li></ul><figure id="a0a45457-8171-8285-93f5-01815f398773" class="image" data-notion-image="images/image%2024.png" dir="ltr"><a href="images/image%2024.png"><img style="width:704.0104370117188px" src="images/image%2024.png"/></a></figure><figure id="e0a45457-8171-8273-8d8d-01ec512e3c37" class="image" data-notion-image="images/image%2025.png" dir="ltr"><a href="images/image%2025.png"><img style="width:704.0104370117188px" src="images/image%2025.png"/></a></figure><p id="12345457-8171-824a-bdb6-01cc9c9e7a7c" class="" dir="auto"><em>Figure 4.15: Verifying network connectivity between Kali Linux and bee-box using their assigned IP addresses.</em></p><p id="8d345457-8171-83fd-a39b-0178441afed0" class="" dir="auto">
+</p><h1 id="04745457-8171-83c1-8d0a-8115ba4681fb" class="" dir="auto"><strong>5. Attack Walkthrough: Broken Authentication - Weak Passwords</strong></h1><p id="cc645457-8171-8271-a27b-01d8a8d24b1d" class="" dir="auto">
+</p><h3 id="0ce45457-8171-827a-b633-81d958c7c0ac" class="" dir="auto"><strong>Step 1: Access the bWAPP Application</strong></h3><ul id="0ce45457-8171-83d9-b316-812b86b934ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Start both <strong>Kali Linux</strong> and <strong>bee-box</strong> virtual machines in Oracle VirtualBox.</li></ul><ul id="33c45457-8171-8284-b586-01121b0fd9bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <strong>Firefox</strong> inside Kali Linux.</li></ul><ul id="c7b45457-8171-83d3-a73b-818ccc384ab0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>http://&lt;bee-box-IP&gt;/</code> in the address bar, replacing <code>&lt;bee-box-IP&gt;</code> with the actual IP address of bee-box.</li></ul><ul id="a3245457-8171-8393-a9e4-01ea9082623a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Press <strong>Enter</strong> to access the bWAPP homepage.</li></ul><figure id="50d45457-8171-830b-bc1c-81db9650f3c9" class="image" data-notion-image="images/image%2026.png" dir="ltr"><a href="images/image%2026.png"><img style="width:704.0104370117188px" src="images/image%2026.png"/></a></figure><p id="acf45457-8171-82e3-876a-01128f1c55ff" class="" dir="auto"><em>Figure 5.1: Accessing the bWAPP application through Firefox in Kali Linux.</em></p><p id="b0645457-8171-8386-b611-81a9952dd361" class="" dir="auto">
+</p><h3 id="8d545457-8171-83b8-aa72-01d4d9d91c11" class="" dir="auto"><strong>Step 2: Log In to the bWAPP Application</strong></h3><ul id="a0c45457-8171-827a-97ca-8103c1b3c090" class="bulleted-list" dir="auto"><li style="list-style-type:disc">On the bWAPP homepage, locate the <strong>Login</strong> section.</li></ul><ul id="59545457-8171-83da-9b73-817d20923596" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>bee</code> in the <strong>Username</strong> field.</li></ul><ul id="d0445457-8171-835a-a5f7-013d14e7d308" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>bug</code> in the <strong>Password</strong> field.</li></ul><ul id="25545457-8171-83b4-b513-01561cadd663" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>Login</strong> button to access the bWAPP portal.</li></ul><figure id="37d45457-8171-822c-bd48-812766773b38" class="image" data-notion-image="images/image%2027.png" dir="ltr"><a href="images/image%2027.png"><img style="width:704.0104370117188px" src="images/image%2027.png"/></a></figure><p id="65e45457-8171-830a-9562-817638f4898f" class="" dir="auto"><em>Figure 5.2: Logging into the bWAPP application using the default credentials.</em></p><p id="c8b45457-8171-8342-8cb9-015e1cdc328f" class="" dir="auto">
+</p><h3 id="04245457-8171-8344-af4c-0124b53de0fa" class="" dir="auto"><strong>Step 3: Select the Weak Passwords Vulnerability</strong></h3><ul id="75345457-8171-832d-9384-8143665e6340" class="bulleted-list" dir="auto"><li style="list-style-type:disc">After logging in, locate the <strong>Bugs</strong> dropdown menu on the bWAPP portal.</li></ul><ul id="01f45457-8171-8342-af57-01221031d21a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>A2 - Broken Auth. &amp; Session Mgmt. → Broken Authentication - Weak Passwords</strong>.</li></ul><ul id="b1c45457-8171-82d9-a505-011e527c4470" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Set the <strong>Security Level</strong> to <strong>Low</strong>.</li></ul><ul id="c0445457-8171-82fe-80f6-81cd3f6059ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>Hack</strong> button to open the vulnerable login form.</li></ul><figure id="dc745457-8171-82b5-a34e-018a67ee564b" class="image" data-notion-image="images/image%2028.png" dir="ltr"><a href="images/image%2028.png"><img style="width:704.0104370117188px" src="images/image%2028.png"/></a></figure><p id="60a45457-8171-831c-aedc-018b9d27ef64" class="" dir="auto"><em>Figure 5.3: Selecting the Broken Authentication - Weak Passwords vulnerability at Low security level.</em></p><p id="c2245457-8171-8340-9ff8-8102c87e98b2" class="" dir="auto">
+</p><h3 id="80645457-8171-8301-9714-818df7cc034d" class="" dir="auto"><strong>Step 4: Test Weak Credentials at Low Security</strong></h3><ul id="73f45457-8171-8225-bb2c-8183012d557b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">On the <strong>Broken Authentication - Weak Passwords</strong> login form, enter <code>test</code> in the <strong>Username</strong> field.</li></ul><ul id="c0b45457-8171-837c-9a75-81ae7be3b8b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>test</code> in the <strong>Password</strong> field.</li></ul><ul id="a7845457-8171-820d-9bcd-012d74d64671" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>Login</strong> button to submit the credentials.</li></ul><ul id="ff345457-8171-8371-aa8c-813201662dcf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Observe the <strong>successful login</strong> message displayed by the application.</li></ul><figure id="e1345457-8171-82a4-898e-818cde069433" class="image" data-notion-image="images/image%2029.png" dir="ltr"><a href="images/image%2029.png"><img style="width:704.0104370117188px" src="images/image%2029.png"/></a></figure><figure id="dd045457-8171-83e7-9fea-0163033f3661" class="image" data-notion-image="images/image%2030.png" dir="ltr"><a href="images/image%2030.png"><img style="width:704.0104370117188px" src="images/image%2030.png"/></a></figure><p id="5ad45457-8171-8262-97f9-8148857a77a4" class="" dir="auto"><em>Figure 5.4: Demonstrating successful authentication using weak credentials at Low security level.</em></p><p id="08c45457-8171-83df-a312-81bab8e384dd" class="" dir="auto">
+</p><h3 id="a1b45457-8171-82c3-80c3-01d755ce3d16" class="" dir="auto"><strong>Step 5: Launch Burp Suite in Kali Linux</strong></h3><ul id="b9545457-8171-82e5-bbeb-01c6a4c89177" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the <strong>Applications Menu</strong> in Kali Linux and search for <strong>Burp Suite</strong>.</li></ul><ul id="fd645457-8171-8341-a17d-81ec0da5356f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Burp Suite</strong> to launch the application.</li></ul><ul id="9b545457-8171-83c5-a408-811c5198c4ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>Temporary project</strong> and click <strong>Next</strong>.</li></ul><ul id="ad245457-8171-82e4-84d1-81615c70f8e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Choose <strong>Use Burp defaults</strong> and click <strong>Start Burp</strong>.</li></ul><ul id="c2345457-8171-834a-9770-8180c109e573" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wait for the Burp Suite dashboard to appear.</li></ul><figure id="71b45457-8171-82f9-b269-0112f1af44fa" class="image" data-notion-image="images/image%2031.png" dir="ltr"><a href="images/image%2031.png"><img style="width:704.0104370117188px" src="images/image%2031.png"/></a></figure><figure id="edb45457-8171-82eb-ad59-0193b08cbb09" class="image" data-notion-image="images/image%2032.png" dir="ltr"><a href="images/image%2032.png"><img style="width:703.9931030273438px" src="images/image%2032.png"/></a></figure><p id="d7d45457-8171-8204-bc8e-0126a177211b" class="" dir="auto"><em>Figure 5.5: Launching Burp Suite and configuring a temporary project for HTTP request analysis.</em></p><p id="0e345457-8171-834c-b3de-012147e5fc0f" class="" dir="auto">
+</p><h3 id="fe745457-8171-8247-a28a-0113155628ed" class="" dir="auto"><strong>Step 6: Open Burp Suite&#x27;s Built-in Browser</strong></h3><ul id="37145457-8171-836c-8044-0117d9e72813" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite</strong>, click the <strong>Proxy</strong> tab.</li></ul><ul id="0ac45457-8171-83d7-82e9-01d05259e139" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select the <strong>Intercept</strong> subtab.</li></ul><ul id="e9845457-8171-8202-9e78-01c00528b93d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Open browser</strong> to launch Burp Suite&#x27;s built-in browser.</li></ul><ul id="23345457-8171-8282-8f84-81031c85e83f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>http://&lt;bee-box-IP&gt;/</code> in the address bar, replacing <code>&lt;bee-box-IP&gt;</code> with the actual bee-box IP address.</li></ul><ul id="85145457-8171-838f-beae-81e2f6aea859" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Log in using <code>bee</code> / <code>bug</code> and navigate to <strong>Broken Authentication - Weak Passwords</strong> at <strong>Low</strong> security level.</li></ul><figure id="54f45457-8171-8348-bb68-8161abbea76d" class="image" data-notion-image="images/image%2033.png" dir="ltr"><a href="images/image%2033.png"><img style="width:703.9931030273438px" src="images/image%2033.png"/></a></figure><figure id="c2745457-8171-83b7-b573-81fdaabcf38e" class="image" data-notion-image="images/image%2034.png" dir="ltr"><a href="images/image%2034.png"><img style="width:704.0104370117188px" src="images/image%2034.png"/></a></figure><p id="4ce45457-8171-8242-a09a-0175e9feff4b" class="" dir="auto"><em>Figure 5.6: Opening Burp Suite&#x27;s built-in browser to capture HTTP requests from the bWAPP application.</em></p><p id="48745457-8171-83f4-b230-012e8304ad3f" class="" dir="auto">
+</p><h3 id="0d645457-8171-82dc-a43f-01fa208fb9e3" class="" dir="auto"><strong>Step 7: Intercept the Login Request Using Burp Suite</strong></h3><ul id="4d645457-8171-82e4-a517-01394a80b0ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → Intercept</strong>, click <strong>Intercept off</strong> to change it to <strong>Intercept on</strong>.</li></ul><ul id="f9445457-8171-829c-bb55-8172cf6de205" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to Burp Suite&#x27;s browser and open the <strong>Weak Passwords</strong> login form at <strong>Low</strong> security level.</li></ul><ul id="2e645457-8171-83f2-b272-81bc3c690c97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>test</code> as the <strong>Username</strong> and <code>test</code> as the <strong>Password</strong>.</li></ul><ul id="49f45457-8171-82cb-ad4e-01abfd293164" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Login</strong> to submit the credentials.</li></ul><ul id="60c45457-8171-824b-b7e9-016a5b716ede" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to Burp Suite to view the intercepted HTTP <code>POST</code> request containing the submitted credentials.</li></ul><figure id="54445457-8171-824b-9818-812ea5ff0201" class="image" data-notion-image="images/image%2035.png" dir="ltr"><a href="images/image%2035.png"><img style="width:703.9931030273438px" src="images/image%2035.png"/></a></figure><figure id="b7b45457-8171-8323-95eb-0103625276cc" class="image" data-notion-image="images/image%2036.png" dir="ltr"><a href="images/image%2036.png"><img style="width:703.9931030273438px" src="images/image%2036.png"/></a></figure><p id="c8b45457-8171-82d8-80a1-81d5bb74249b" class="" dir="auto"><em>Figure 5.7: Intercepting the weak-password login request at Low security level using Burp Suite.</em></p><p id="e4545457-8171-8223-bab0-01a2ef527608" class="" dir="auto">
+</p><h3 id="e9345457-8171-8296-a95b-8137ed42435a" class="" dir="auto"><strong>Step 8: Locate and Analyze the Intercepted Login Request</strong></h3><ul id="29545457-8171-8328-a015-812036449baa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → Intercept</strong>, locate the captured <code>POST /bWAPP/ba_weak_pwd.php</code> request.</li></ul><ul id="f1345457-8171-835e-93f2-01729f0dcbca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Find the <strong>Cookie</strong> header and verify that <code>security_level=0</code>, indicating Low security.</li></ul><ul id="f1d45457-8171-829a-8c32-01b6869c54aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Scroll down to the request body and locate <code>login=test&amp;password=test&amp;form=submit</code>.</li></ul><figure id="0df45457-8171-83d1-ac97-814c553ff2d7" class="image" data-notion-image="images/image%2037.png" dir="ltr"><a href="images/image%2037.png"><img style="width:703.9931030273438px" src="images/image%2037.png"/></a></figure><p id="a9545457-8171-83a1-9edc-8143ad323289" class="" dir="auto"><em>Figure 5.8: Analyzing the HTTP POST request containing weak login credentials at Low security level.</em></p><p id="f0345457-8171-82c0-88d1-01184b5bd6a5" class="" dir="auto">
+</p><h3 id="76e45457-8171-8368-9a96-016ce9b34931" class="" dir="auto"><strong>Step 9: Send the Login Request to Burp Repeater</strong></h3><ul id="e9e45457-8171-83c3-92f9-01649c6ba4b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Right-click anywhere inside the intercepted request and select <strong>Send to Repeater</strong>.</li></ul><ul id="01845457-8171-8391-9c49-81a28ec8b679" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>Repeater</strong> tab at the top of Burp Suite.</li></ul><ul id="10045457-8171-8332-9b5b-01fda98dc55a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Send</strong> to forward the captured request to the bWAPP server.</li></ul><ul id="c3a45457-8171-83bc-a505-019ab66703e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Observe the HTTP response displayed in the <strong>Response</strong> panel.</li></ul><figure id="1d345457-8171-83f0-828e-01db8a88548d" class="image" data-notion-image="images/image%2038.png" dir="ltr"><a href="images/image%2038.png"><img style="width:704.0104370117188px" src="images/image%2038.png"/></a></figure><figure id="60f45457-8171-8218-b748-0159a07898c3" class="image" data-notion-image="images/image%2039.png" dir="ltr"><a href="images/image%2039.png"><img style="width:704.0104370117188px" src="images/image%2039.png"/></a></figure><p id="d6845457-8171-8356-b339-81268f3b5bd5" class="" dir="auto"><em>Figure 5.9: Sending the captured login request to Burp Repeater and examining the server response.</em></p><p id="ade45457-8171-828a-aba1-81f9c070d55e" class="" dir="auto">
+</p><h3 id="76e45457-8171-820b-8f02-818e3678ec97" class="" dir="auto"><strong>Step 10: Verify the Login Response at Low Security</strong></h3><ul id="8c345457-8171-834d-b148-81a64355c823" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Repeater</strong>, examine the <strong>Response</strong> panel on the right.</li></ul><ul id="d1c45457-8171-82c2-8c7f-81f67832b5d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Press <strong>Ctrl + F</strong> and search for <code>success</code> to locate the authentication result.</li></ul><ul id="eae45457-8171-823f-8b02-81d7ec5ba2a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify that the server accepts the credentials <code>test</code> / <code>test</code>.</li></ul><ul id="c4045457-8171-8223-ae9f-013ee607569e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Record the result as <strong>Login Successful</strong>.</li></ul><figure id="2c045457-8171-82a7-a251-81f2641f9066" class="image" data-notion-image="images/image%2040.png" dir="ltr"><a href="images/image%2040.png"><img style="width:704.0104370117188px" src="images/image%2040.png"/></a></figure><p id="63c45457-8171-83cf-902d-81b03283737b" class="" dir="auto"><em>Figure 5.10: Confirming successful authentication using weak credentials at Low security level.</em></p><p id="df645457-8171-832e-b725-81b71b37d17c" class="" dir="auto">
+</p><h3 id="f7645457-8171-82c7-b6e7-01f8e77cb4b8" class="" dir="auto"><strong>Step 11: Change the Security Level to Medium</strong></h3><ul id="3bd45457-8171-832d-91a7-81045b4ff8e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite&#x27;s browser</strong> and open the bWAPP portal.</li></ul><ul id="13f45457-8171-82c5-b389-01115427a73a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Locate the <strong>Security Level</strong> dropdown and change it from <strong>Low</strong> to <strong>Medium</strong>.</li></ul><ul id="04b45457-8171-8202-9276-81ba30814496" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Set</strong> to apply the new security level.</li></ul><ul id="55745457-8171-839b-90b7-818aeb565341" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>Broken Authentication - Weak Passwords</strong> and click <strong>Hack</strong> to reopen the login form.</li></ul><figure id="75545457-8171-8318-9484-01880617d959" class="image" data-notion-image="images/image%2041.png" dir="ltr"><a href="images/image%2041.png"><img style="width:703.9931030273438px" src="images/image%2041.png"/></a></figure><p id="02845457-8171-8398-afe7-01350deb44b5" class="" dir="auto"><em>Figure 5.11: Configuring the bWAPP application to test weak passwords at Medium security level.</em></p><p id="db645457-8171-83ee-9d59-8183007bf93d" class="" dir="auto">
+</p><h3 id="4d745457-8171-82a8-ab39-014740664d08" class="" dir="auto"><strong>Step 12: Test Weak Credentials at Medium Security</strong></h3><ul id="30e45457-8171-8267-804b-81461ecc40a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">On the <strong>Weak Passwords</strong> login form, enter <code>test</code> as the <strong>Username</strong> and <code>test</code> as the <strong>Password</strong>.</li></ul><ul id="0e045457-8171-820f-adc5-81b3bd2b203f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <strong>Burp Suite → Proxy → Intercept</strong> and enable <strong>Intercept on</strong>.</li></ul><ul id="36b45457-8171-8355-ae62-81896e4f81cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to Burp&#x27;s browser and click <strong>Login</strong> to submit the credentials.</li></ul><ul id="41f45457-8171-828b-9f9a-81902c786486" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In Burp Suite, locate the intercepted <code>POST /bWAPP/ba_weak_pwd.php</code> request.</li></ul><figure id="3ec45457-8171-8211-8220-0166dd4ede06" class="image" data-notion-image="images/image%2042.png" dir="ltr"><a href="images/image%2042.png"><img style="width:703.9931030273438px" src="images/image%2042.png"/></a></figure><p id="e3945457-8171-838d-9e0d-0147afb37082" class="" dir="auto"><em>Figure 5.12: Capturing the weak-password login attempt at Medium security level.</em></p><p id="99345457-8171-83ef-afb2-8188f62794ea" class="" dir="auto">
+</p><h3 id="af545457-8171-8373-8be1-8107dc3c7f60" class="" dir="auto"><strong>Step 13: Analyze the Medium Security Response</strong></h3><ul id="1f645457-8171-83ef-8778-81ac42645d1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In the intercepted request, verify that the <strong>Cookie</strong> header contains <code>security_level=1</code>.</li></ul><ul id="c6845457-8171-82de-8d94-81cd793de980" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Right-click the request and select <strong>Send to Repeater</strong>.</li></ul><ul id="32445457-8171-8212-ad24-8152d6406781" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the <strong>Repeater</strong> tab and click <strong>Send</strong>.</li></ul><ul id="a6f45457-8171-82c2-ab99-810e9870b27e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Examine the <strong>Response</strong> panel and search for <code>invalid credentials</code>.</li></ul><ul id="12745457-8171-8362-a504-81391a815927" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Record the result as <strong>Login Failed: Invalid Credentials</strong>.</li></ul><figure id="36645457-8171-821b-acf5-8127ad8dcfbc" class="image" data-notion-image="images/image%2043.png" dir="ltr"><a href="images/image%2043.png"><img style="width:704.0104370117188px" src="images/image%2043.png"/></a></figure><figure id="45745457-8171-8236-bf51-812262fc1211" class="image" data-notion-image="images/image%2044.png" dir="ltr"><a href="images/image%2044.png"><img style="width:704.0104370117188px" src="images/image%2044.png"/></a></figure><p id="b8345457-8171-836e-aeb6-01595f5bb416" class="" dir="auto"><em>Figure 5.13: Confirming that Medium security rejects the weak credentials.</em></p><p id="e4145457-8171-834f-8563-819e282c91c6" class="" dir="auto">
+</p><h3 id="b1f45457-8171-83c7-864b-0122b5cb1227" class="" dir="auto"><strong>Step 14: Change the Security Level to High</strong></h3><ul id="3c245457-8171-823d-98ec-8146aa1874a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite&#x27;s browser</strong> and open the bWAPP portal.</li></ul><ul id="de645457-8171-82be-8b3e-01378ffd4230" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Locate the <strong>Security Level</strong> dropdown and select <strong>High</strong>.</li></ul><ul id="96d45457-8171-83ba-a31a-819641a49a81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Set</strong> to apply the new security level.</li></ul><ul id="3f345457-8171-823b-b8c8-81322f3a660b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>Broken Authentication - Weak Passwords</strong> and click <strong>Hack</strong> to open the login form.</li></ul><figure id="66545457-8171-820f-9b43-81a8138635ac" class="image" data-notion-image="images/image%2045.png" dir="ltr"><a href="images/image%2045.png"><img style="width:703.9931030273438px" src="images/image%2045.png"/></a></figure><p id="27845457-8171-8327-9c86-8129348d3e79" class="" dir="auto"><em>Figure 5.14: Configuring bWAPP to test weak passwords at High security level.</em></p><p id="c8945457-8171-8391-895a-01d312457896" class="" dir="auto">
+</p><h3 id="e8045457-8171-82fd-a684-01a60f97fa67" class="" dir="auto"><strong>Step 15: Test Weak Credentials at High Security</strong></h3><ul id="4bc45457-8171-83a3-bbd0-813e7fdfd3f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">On the <strong>Weak Passwords</strong> login form, enter <code>test</code> as the <strong>Username</strong> and <code>test</code> as the <strong>Password</strong>.</li></ul><ul id="86845457-8171-820a-ae4d-81eae4913a8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → Intercept</strong>, enable <strong>Intercept on</strong>.</li></ul><ul id="cf845457-8171-83c5-aad3-015745dee130" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to Burp&#x27;s browser and click <strong>Login</strong>.</li></ul><ul id="73545457-8171-82d3-bfdf-01985def00c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Locate the intercepted <code>POST /bWAPP/ba_weak_pwd.php</code> request and verify that the <strong>Cookie</strong> header contains <code>security_level=2</code>.</li></ul><figure id="9ad45457-8171-82c9-8d9e-81c9e084dded" class="image" data-notion-image="images/image%2046.png" dir="ltr"><a href="images/image%2046.png"><img style="width:704.0104370117188px" src="images/image%2046.png"/></a></figure><p id="1c545457-8171-83cf-9139-81b9a51bd3b5" class="" dir="auto"><em>Figure 5.15: Capturing the weak-password login attempt at High security level.</em></p><p id="fec45457-8171-833c-9641-012730dec1cf" class="" dir="auto">
+</p><h3 id="61745457-8171-8229-84b9-81c0f8327c1f" class="" dir="auto"><strong>Step 16: Analyze the High Security Response</strong></h3><ul id="65545457-8171-83af-81f4-812c7cb5ad72" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → Intercept</strong>, right-click the captured POST request and select <strong>Send to Repeater</strong>.</li></ul><ul id="d7f45457-8171-8320-863d-81867107924a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the <strong>Repeater</strong> tab and verify that the Cookie header contains <code>security_level=2</code>.</li></ul><ul id="76545457-8171-8209-afad-01538a8db6db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Send</strong> to submit the request to the bWAPP server.</li></ul><ul id="a6f45457-8171-832b-8265-014a374eace9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In the <strong>Response</strong> panel, search for <code>invalid credentials</code>.</li></ul><ul id="a2045457-8171-833b-b3fe-8114c990a5e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Record the result as <strong>Login Failed: Invalid Credentials</strong>.</li></ul><figure id="bf145457-8171-8397-83dd-015e1cdc0eca" class="image" data-notion-image="images/image%2047.png" dir="ltr"><a href="images/image%2047.png"><img style="width:704.0104370117188px" src="images/image%2047.png"/></a></figure><p id="f8545457-8171-82a4-8461-011e0765edb2" class="" dir="auto">
+</p><p id="43545457-8171-8180-a4dd-e8d5a66ee5e2" class="" dir="auto"><em>Figure 5.16: Verifying the High-security authentication response in Burp Suite Repeater.</em></p><h3 id="63445457-8171-8338-9393-815b750817d2" class="" dir="auto"><strong>Step 17: Compare the Results Across Security Levels</strong></h3><ul id="cd145457-8171-830f-87ba-811c8ae6f1c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Review the login responses captured using Burp Suite at Low, Medium, and High security levels.</li></ul><ul id="65e45457-8171-834d-b0b5-811d638fcb3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Record the observed results in the following table.</li></ul><table id="e8c45457-8171-82d0-83dd-811cdcc8e5d7" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="c6645457-8171-8250-909f-015adc4b68fc" dir="ltr"><th id="ZZr^" class="simple-table-header-color simple-table-header">Security Level</th><th id="vm]H" class="simple-table-header-color simple-table-header">Username</th><th id="wA^I" class="simple-table-header-color simple-table-header">Password</th><th id="G\r]" class="simple-table-header-color simple-table-header">Result</th></tr></thead><tbody><tr id="53f45457-8171-835c-a1d6-013118bd0f1b" dir="ltr"><td id="ZZr^" class="">Low (0)</td><td id="vm]H" class="">test</td><td id="wA^I" class="">test</td><td id="G\r]" class="">Login Successful</td></tr><tr id="d9845457-8171-83f2-9a3d-013f1c362cb6" dir="ltr"><td id="ZZr^" class="">Medium (1)</td><td id="vm]H" class="">test</td><td id="wA^I" class="">test</td><td id="G\r]" class="">Invalid Credentials</td></tr><tr id="aa645457-8171-8387-934f-012453107d90" dir="ltr"><td id="ZZr^" class="">High (2)</td><td id="vm]H" class="">test</td><td id="wA^I" class="">test</td><td id="G\r]" class="">Invalid Credentials</td></tr></tbody></table><p id="d6e45457-8171-826b-a6aa-0129ce69b04e" class="" dir="auto"><strong>Result:</strong> The weak credentials were accepted at Low security but rejected at Medium and High security levels.</p><p id="3df45457-8171-8346-8b15-01f17b470873" class="" dir="auto">
+</p><h1 id="43545457-8171-81bc-8c4d-d4f761c6b576" class="" dir="auto"><strong>6. Results Analysis</strong></h1><h2 id="43545457-8171-81fe-b5ae-f7036155e212" class="" dir="auto">6.1 Low Security Level (0)</h2><ul id="43545457-8171-81cd-8335-ff61f57019b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Observed result:</strong> Burp Suite Repeater displayed <code>Successful login!</code> when the username and password were both <code>test</code>.</li></ul><ul id="43545457-8171-819b-9309-e4fb22b8ae4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Explanation:</strong> Under the Low security setting, bWAPP accepted this predictable credential pair. The result demonstrates a weak-password authentication risk in the tested configuration.</li></ul><h2 id="43545457-8171-81e5-802d-e58597c3d65d" class="" dir="auto">6.2 Medium Security Level (1)</h2><ul id="43545457-8171-81cc-b68a-fcd7e90f9b5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Observed result:</strong> With <code>security_level=1</code>, the same credentials produced <code>Invalid credentials!</code>.</li></ul><ul id="43545457-8171-81c3-b897-cd21a067be1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Explanation:</strong> The unchanged login details were rejected under Medium security, indicating different authentication behavior from Low security. The precise server-side validation rule was not established by this test.</li></ul><h2 id="43545457-8171-81cb-ad94-e10f90b0c234" class="" dir="auto">6.3 High Security Level (2)</h2><ul id="43545457-8171-81e0-b821-eaadac07a55c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Observed result:</strong> With <code>security_level=2</code>, Burp Suite again displayed <code>Invalid credentials!</code>.</li></ul><ul id="43545457-8171-81c5-abd9-ecadfd6feefb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Explanation:</strong> The High setting also rejected this weak credential pair. This shows that the tested login attempt failed, but does not establish whether other weak passwords or automated attempts are prevented.</li></ul><h2 id="43545457-8171-813b-a90b-c94c6aa50f67" class="" dir="auto">6.4 Overall Interpretation</h2><ul id="43545457-8171-810e-9811-c02fb3febd0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The request body remained <code>login=test&amp;password=test&amp;form=submit</code> across all three tests; the <code>security_level</code> cookie differed.</li></ul><ul id="43545457-8171-8130-a976-ddfa8ab07bb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The evidence supports the finding that bWAPP accepted the test credentials at Low security but rejected them at Medium and High security. It does not identify which internal authentication checks caused the difference.</li></ul><p id="43545457-8171-813f-b6fe-e5a6b2eb3670" class="" dir="auto">
+</p><h1 id="48b45457-8171-83d2-a278-8195da19e788" class="" dir="auto"><strong>7. Payloads and Commands Used</strong></h1><h2 id="eaf45457-8171-8398-a008-819e13b01d23" class="" dir="auto">7.1 Test Credentials and HTTP Request</h2><ul id="cd645457-8171-8350-9499-0136128b573f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Username:</strong> <code>test</code></li></ul><ul id="34145457-8171-82f3-b0f6-01ac7421d190" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Password:</strong> <code>test</code></li></ul><ul id="41d45457-8171-83de-9a06-0141d4987a16" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Target endpoint:</strong> <code>POST /bWAPP/ba_weak_pwd.php</code></li></ul><ul id="43545457-8171-81d8-b125-da27f1a7b2e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Content type:</strong> <code>application/x-www-form-urlencoded</code></li></ul><ul id="01845457-8171-8233-990c-017b6f370fc9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The Burp Suite capture shows the following HTTP request format. Replace <code>&amp;lt;bee-box-IP&amp;gt;</code> with the IP address assigned to your target machine.</li></ul><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="43545457-8171-81a3-afb8-cfc5dd488a5e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">POST /bWAPP/ba_weak_pwd.php HTTP/1.1
+Host: &lt;bee-box-IP&gt;
+Content-Type: application/x-www-form-urlencoded
+Cookie: PHPSESSID=&lt;session-id&gt;; security_level=0
+
+login=test&amp;password=test&amp;form=submit</code></pre><h2 id="c6f45457-8171-8213-bab5-011514a2c737" class="" dir="auto">7.2 Security-Level Cookie</h2><ul id="0a245457-8171-8257-ba57-81b04b47f13d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>security_level=0</code> represents <strong>Low</strong> security.</li></ul><ul id="40c45457-8171-8311-9f45-01d706139c18" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>security_level=1</code> represents <strong>Medium</strong> security.</li></ul><ul id="dea45457-8171-8208-bfe3-819fc94e4dac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>security_level=2</code> represents <strong>High</strong> security.</li></ul><ul id="43545457-8171-815d-a1b7-db9ecb01c8d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The <code>login</code> and <code>password</code> fields remained the same during the comparison; the security-level value changed.</li></ul><ul id="43545457-8171-814e-bd24-e8ae17bcca1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>PHPSESSID</code> identifies the application&#x27;s session. Its actual value varies between sessions, so the example uses a placeholder.</li></ul><h2 id="43545457-8171-81ed-b3c0-d27f71fe2849" class="" dir="auto">7.3 Tools and Commands Used</h2><ul id="43545457-8171-8125-abfa-e36ce15fa5ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Burp Suite Proxy / Intercept:</strong> Captured the HTTP POST request, submitted form parameters, and security-level cookie.</li></ul><ul id="43545457-8171-81c3-8660-e6a1935e15db" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Burp Suite Repeater:</strong> Resent the captured requests and inspected the response messages for each security level.</li></ul><ul id="43545457-8171-81ba-8c36-cae287f6c293" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>ip a</strong></code><strong>:</strong> Displayed the Kali Linux network interfaces and IP address.</li></ul><ul id="43545457-8171-81f5-bd96-cb4b21c3a7e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>ifconfig</strong></code><strong>:</strong> Displayed the Bee-Box network interfaces and IP address.</li></ul><p id="c8745457-8171-8342-a4e3-019262756c80" class="" dir="auto">
+</p><h1 id="c0f45457-8171-83ed-8409-814a1baeafad" class="" dir="auto"><strong>8. Mitigation and Prevention</strong></h1><h2 id="f0245457-8171-838f-9c53-819c7ed4c174" class="" dir="auto">8.1 Overview</h2><ul id="43545457-8171-8167-8a51-e9375841d516" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Weak passwords allow attackers to guess or reuse predictable credentials and access user accounts.</li></ul><ul id="43545457-8171-8137-a5b0-d266ea3e939b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Security controls should prevent weak password selection and restrict repeated login attempts.</li></ul><ul id="43545457-8171-81df-a3f2-e336d0f802af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Combining multiple protections reduces the risk of account compromise.</li></ul><h2 id="43545457-8171-81e9-8b65-d8cb8b20e18b" class="" dir="auto">8.2 Strong Password Policies and Password Validation</h2><ul id="43545457-8171-81a4-86e2-d76f0aa75493" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Encourage long, unique passwords or passphrases for every account.</li></ul><ul id="43545457-8171-8158-80f1-d3daf1e43a2b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reject common or compromised passwords such as <code>123456</code>, <code>password</code>, and <code>test</code> during registration and password changes.</li></ul><ul id="43545457-8171-8146-8100-fa323c6d7b36" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Remove default and demonstration credentials before deploying an application to production.</li></ul><h2 id="43545457-8171-81ad-a745-ff64a1537ae9" class="" dir="auto">8.3 Login Rate Limiting and Account Protection</h2><ul id="43545457-8171-813a-b2f3-e0c424877288" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limit repeated failed login attempts to reduce automated password guessing.</li></ul><ul id="43545457-8171-81dc-8e3f-c9d6ed743cd8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Apply temporary delays or additional verification when login activity appears suspicious.</li></ul><ul id="43545457-8171-810e-b02b-db5daaf89b98" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Design protective limits to avoid allowing attackers to easily lock out legitimate users.</li></ul><h2 id="43545457-8171-819b-94a2-e999fd63d3f2" class="" dir="auto">8.4 Multi-Factor Authentication (MFA)</h2><ul id="43545457-8171-81e3-bc55-ee69c3d2f124" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Require an additional authentication factor beyond the account password.</li></ul><ul id="43545457-8171-8126-aa0c-ea29e95b1b3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use MFA to reduce unauthorized access even when a password has been guessed.</li></ul><ul id="43545457-8171-815b-aee2-c80aed3551d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Prioritize MFA for administrator accounts and access to sensitive information.</li></ul><h2 id="43545457-8171-8117-973b-f265649bcfb4" class="" dir="auto">8.5 Secure Password Storage and Transmission</h2><ul id="43545457-8171-8101-8cac-e71838d315ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Never store passwords in plaintext or use reversible encryption for routine password verification.</li></ul><ul id="43545457-8171-8142-aeb2-c17fc4673089" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Store passwords with properly configured, salted hashing algorithms such as Argon2id or bcrypt.</li></ul><ul id="43545457-8171-81c9-b960-e5bfaabc3698" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use HTTPS to protect credentials during transmission and manage authenticated sessions securely.</li></ul><h2 id="43545457-8171-81e1-936c-fe9b873b4845" class="" dir="auto">8.6 Login Monitoring and Security Testing</h2><ul id="43545457-8171-8172-b7ad-c8955350f7a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Record failed login attempts and monitor repeated failures against individual or multiple accounts.</li></ul><ul id="43545457-8171-8160-aa75-fd7d2bd935ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Test weak-password rejection, login throttling, and MFA in an authorized environment.</li></ul><ul id="43545457-8171-81d0-92aa-ef4b69ab96e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The bWAPP <code>test:test</code> experiment shows different responses at Low, Medium, and High security, but it does not prove all authentication protections are effective.</li></ul><h2 id="43545457-8171-815a-aeda-cc6aaddf0a60" class="" dir="auto">8.7 Final Recommendation</h2><ul id="43545457-8171-8101-8a7a-d0f756964185" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Combine password screening, login rate limiting, MFA, secure password handling, and continuous monitoring.</li></ul><ul id="43545457-8171-81f5-b57f-c4a08913cf30" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify authentication protections during development and review them regularly.</li></ul><ul id="43545457-8171-8158-98a0-ebefe94a526c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Avoid relying on password complexity rules as the only security measure.</li></ul><p id="e0945457-8171-8207-86a2-010515adc87f" class="" dir="auto">
+</p><h1 id="4b345457-8171-8318-853f-015f102024c3" class="" dir="auto"><strong>9. Conclusion</strong></h1><h2 id="22e45457-8171-8272-b996-814287140e4f" class="" dir="auto">9.1 Summary of Findings</h2><p id="cfe45457-8171-8331-aa6d-01c422e7f101" class="" dir="auto">In the bWAPP Weak Passwords experiment, the credentials <code>test:test</code> were accepted at <strong>Low</strong> security and rejected with an <strong>Invalid Credentials</strong> response at <strong>Medium</strong> and <strong>High</strong> security.</p><h2 id="62b45457-8171-821a-8308-012e70ce8b9e" class="" dir="auto">9.2 Key Technical Outcomes</h2><p id="89a45457-8171-82b8-8f13-01faa572d26a" class="" dir="auto">Burp Suite was used to inspect and replay authentication requests. The tests documented differences in the application&#x27;s responses across the three security levels.</p><h2 id="43545457-8171-8168-8d10-d23e5f79fe1b" class="" dir="auto">9.3 Limitations of the Assessment</h2><p id="43545457-8171-81b5-91d9-e05134ba96fd" class="" dir="auto">The assessment used one known weak credential pair in a deliberately vulnerable training application. Rejection of that pair does not prove that all weak passwords or automated attacks are blocked.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

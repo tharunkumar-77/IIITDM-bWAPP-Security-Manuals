@@ -1,0 +1,824 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Broken Authentication - Logout Management</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="7b245457-8171-834d-8bd3-817c0230a8a8" class="page sans"><header><h1 class="page-title" dir="auto">Broken Authentication - Logout Management</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><h2 id="43545457-8171-8101-a698-d494edbb764b" class="" dir="auto"><strong>Technical Lab Manual and Security Assessment</strong></h2><p id="43545457-8171-8105-9cd7-c04cfb793057" class="" dir="auto"><strong>Category:</strong> Broken Authentication</p><p id="43545457-8171-8163-995b-f0120d0cf753" class="" dir="auto"><strong>Vulnerability:</strong> Logout Management</p><p id="43545457-8171-81b1-81db-ec1c314ef45a" class="" dir="auto"><strong>Target Application:</strong> bWAPP (Buggy Web Application)</p><p id="43545457-8171-815e-b4a3-e4da26640ef1" class="" dir="auto"><strong>Lab Environment:</strong> Kali Linux, Bee-Box and Oracle VirtualBox</p><p id="43545457-8171-81c1-a310-d8c74e6f5460" class="" dir="auto"><strong>Internship Organization:</strong> IIITDM Kancheepuram</p><p id="43545457-8171-816c-937f-df916d5d9d75" class="" dir="auto"><strong>Prepared by:</strong> Tharun Kumar S</p><p id="43545457-8171-819e-85c7-e0f1e3abbaf8" class="" dir="auto"><strong>Document Date:</strong> December 2026</p><p id="43545457-8171-81dc-8879-e420ebd2cc33" class="" dir="auto">
+</p><h1 id="43545457-8171-81c7-80ec-e5116dac4251" class="" dir="auto"><strong>1. Introduction</strong></h1><p id="43545457-8171-81de-9248-c84f8108244d" class="" dir="auto">Authentication sessions allow users to remain signed in while accessing protected pages. A secure logout process must invalidate the authenticated session so that previously issued session identifiers cannot be reused to access restricted resources.</p><p id="43545457-8171-8166-8c31-c3a17cfb80c1" class="" dir="auto">This manual examines <strong>Broken Authentication - Logout Management</strong> in the deliberately vulnerable bWAPP (Buggy Web Application) environment. The assessment uses <strong>Kali Linux</strong> and <strong>Bee-Box</strong> in Oracle VirtualBox, with <strong>Burp Suite</strong> to capture authenticated HTTP requests and inspect server responses after logout.</p><p id="43545457-8171-810d-832c-e00fdcc5d494" class="" dir="auto">The experiment evaluates logout behavior at three security settings:</p><ul id="43545457-8171-8113-9541-f1b7f40a4a51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Low Security Level</li></ul><ul id="43545457-8171-81f3-8c7a-e3459fcb8239" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Medium Security Level</li></ul><ul id="43545457-8171-811f-a77d-c3038a8c9630" class="bulleted-list" dir="auto"><li style="list-style-type:disc">High Security Level</li></ul><p id="43545457-8171-81e7-9992-e964069e6b87" class="" dir="auto">The objective is to determine whether saved authenticated requests remain valid after logout, compare the observed server responses, and identify appropriate session-management protections. Testing is limited to the isolated educational laboratory environment.</p><p id="43545457-8171-8117-94ba-c2b3fcdbbc0b" class="" dir="auto">
+</p><h1 id="b4c45457-8171-824e-a6c0-011f34d04eb4" class="" dir="auto"><strong>2. Vulnerability Overview</strong></h1><h2 id="c4145457-8171-83cf-a97c-81042e6b649d" class="" dir="auto">2.1 What is Broken Authentication?</h2><p id="f8a45457-8171-826c-a549-01ac2e94a269" class="" dir="auto">Broken Authentication refers to weaknesses in login or session-management processes that can allow unauthorized access to protected application resources.</p><p id="d1545457-8171-82cc-988d-01de87a26163" class="" dir="auto">A secure application must establish authenticated sessions correctly and invalidate them when the user logs out.</p><h2 id="f6745457-8171-838a-9ae1-813448aeaf7d" class="" dir="auto">2.2 What is Insecure Logout Management?</h2><p id="25745457-8171-82da-89cd-01ccc4f9e0fb" class="" dir="auto">Insecure Logout Management occurs when an application does not properly terminate an authenticated session after logout.</p><p id="fc845457-8171-827e-8318-01ee43f7dbb7" class="" dir="auto">If the old session identifier remains valid, a previously captured authenticated request may still access protected pages without requiring the user to log in again.</p><h2 id="43545457-8171-8142-ab76-e108dadf0bd5" class="" dir="auto">2.3 Why Does This Vulnerability Occur?</h2><p id="43545457-8171-8136-b24f-ca98ec039c24" class="" dir="auto">Logout-management weaknesses are generally caused by incomplete session invalidation or insufficient authentication checks.</p><p id="a6445457-8171-83c8-b021-016a8c24fc5e" class="" dir="auto">Common causes include:</p><ul id="f0645457-8171-8375-887e-01b7b290519d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Improper Session Invalidation:</strong> The server continues to recognize the session after the user logs out.</li></ul><ul id="a0b45457-8171-82ba-926c-011bae08a1fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Session Cookie Mismanagement:</strong> Authentication cookies or associated server-side sessions remain usable after logout.</li></ul><ul id="fd245457-8171-8310-99ca-81c94c081be8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Reusable Session IDs:</strong> Previously issued session identifiers are accepted by protected endpoints.</li></ul><ul id="5e745457-8171-82f8-a356-019b71f4eae3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Incomplete Logout Handling:</strong> The application redirects users to a login page without fully revoking their access.</li></ul><h2 id="45e45457-8171-820f-99d8-81ca04d8c93c" class="" dir="auto">2.4 Potential Impact</h2><p id="8c745457-8171-830c-b08d-01c1c1b0beac" class="" dir="auto">Improper logout management may result in:</p><ul id="fc745457-8171-83d6-846f-81230586a6e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Unauthorized Access:</strong> Protected pages remaining accessible through an old authenticated session.</li></ul><ul id="c0e45457-8171-8218-afcc-01334620a2cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Session Reuse:</strong> Captured session identifiers being reused after the legitimate user logs out.</li></ul><ul id="fa245457-8171-8241-a7b5-01274392c298" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Sensitive Data Exposure:</strong> Confidential information being accessible when the session should be terminated.</li></ul><ul id="27845457-8171-8212-ae57-01b5fd6e3a60" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Account Misuse:</strong> Actions being performed under a session that should no longer be authorized.</li></ul><p id="b7645457-8171-82a6-92a4-01a418494a0a" class="" dir="auto">The actual impact depends on whether the server accepts the old session after logout and which resources that session can access.</p><p id="60b45457-8171-833e-a3fd-81fff389ba3a" class="" dir="auto">
+</p><h1 id="43545457-8171-81a5-8057-cac4368dec8f" class="" dir="auto"><strong>3. Objectives and Scope</strong></h1><h2 id="43545457-8171-81cb-bc20-c582ab260dd0" class="" dir="auto">3.1 Objectives</h2><p id="43545457-8171-8128-acda-fde3d663a7c5" class="" dir="auto">The primary objectives of this security assessment are:</p><ol type="1" id="43545457-8171-81c8-82f4-ea9a0d486d85" class="numbered-list" start="1" dir="auto"><li>To understand secure logout management and the risks of improper session invalidation.</li></ol><ol type="1" id="43545457-8171-811b-a92d-d7fce7b4b70b" class="numbered-list" start="2" dir="auto"><li>To configure the bWAPP testing environment using Kali Linux, Bee-Box, and Oracle VirtualBox.</li></ol><ol type="1" id="43545457-8171-8189-8c48-cb3772c6508b" class="numbered-list" start="3" dir="auto"><li>To capture an authenticated HTTP request using Burp Suite and examine its session cookie.</li></ol><ol type="1" id="43545457-8171-8173-a893-f02fcc58a01f" class="numbered-list" start="4" dir="auto"><li>To log out and replay the previously captured request to test whether the old session remains usable.</li></ol><ol type="1" id="43545457-8171-8128-8aed-d4eeca8dfa83" class="numbered-list" start="5" dir="auto"><li>To compare the observed server responses at Low, Medium, and High security levels.</li></ol><h2 id="43545457-8171-81ee-878d-dbc631a752ad" class="" dir="auto">3.2 Scope of Assessment</h2><p id="43545457-8171-81e4-a28d-c05cefd7a361" class="" dir="auto">This experiment focuses on <strong>Broken Authentication - Logout Management</strong> in the bWAPP application.</p><p id="43545457-8171-8136-8115-f8d69af5f517" class="" dir="auto">The assessment includes:</p><ul id="43545457-8171-8114-bb76-fa4ff978e50b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Accessing the Logout Management functionality under the three security settings.</li></ul><ul id="43545457-8171-8175-9e71-c15ed46d44bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Capturing an authenticated request using Burp Suite Proxy.</li></ul><ul id="43545457-8171-8107-a46b-ced8ee7de631" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Resending the saved request after logout using Burp Suite Repeater.</li></ul><ul id="43545457-8171-81a7-a5f8-e9723256addf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Recording HTTP response status, redirects, and whether authenticated access is still permitted.</li></ul><h2 id="43545457-8171-8199-8175-eb1895412be3" class="" dir="auto">3.3 Testing Environment and Limitations</h2><p id="43545457-8171-8113-a9da-e7373b779b9a" class="" dir="auto">The experiment is conducted in an isolated educational environment using Kali Linux and Bee-Box through Oracle VirtualBox.</p><p id="43545457-8171-81bb-b48e-e7a1c6bb766b" class="" dir="auto">Testing is limited to the deliberately vulnerable bWAPP application and the recorded logout requests. The observed responses show how the tested sessions behave; they do not establish the security of every session-management function or all application endpoints.</p><p id="43545457-8171-819f-8827-ce6075e4f529" class="" dir="auto">
+</p><h1 id="40745457-8171-82bb-a70c-011eb728fd2c" class="" dir="auto"><strong>4. Lab Setup and Software Installation</strong></h1><h2 id="13345457-8171-82c1-a5d6-819895a5ae7b" class="" dir="auto">4.1 Software Requirements</h2><p id="94e45457-8171-82f0-96fa-8101e7d2306a" class="" dir="auto">The following software and tools are used to perform the Broken Authentication - Logout Management experiment.</p><table id="63145457-8171-83c3-9300-0194a659e347" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="43545457-8171-8189-84be-d8de68ebad41" dir="ltr"><th id="jfog" class="simple-table-header-color simple-table-header">Software / Tool</th><th id="Z@eG" class="simple-table-header-color simple-table-header">Purpose</th><th id="eu&gt;n" class="simple-table-header-color simple-table-header">Download Link</th></tr></thead><tbody><tr id="43545457-8171-8158-8463-d7e9bd3057b6" dir="ltr"><td id="jfog" class="">Oracle VirtualBox</td><td id="Z@eG" class="">Runs the testing and vulnerable target virtual machines.</td><td id="eu&gt;n" class=""><a href="https://www.virtualbox.org/wiki/Downloads">VirtualBox Downloads</a></td></tr><tr id="43545457-8171-813a-90f5-ec59b7936703" dir="ltr"><td id="jfog" class="">Kali Linux (Prebuilt VirtualBox Image)</td><td id="Z@eG" class="">Testing machine used to access bWAPP and run Burp Suite.</td><td id="eu&gt;n" class=""><a href="https://www.kali.org/get-kali/#kali-virtual-machines">Kali Pre-built VMs</a></td></tr><tr id="43545457-8171-81b0-be09-f24b391cdf9d" dir="ltr"><td id="jfog" class="">Bee-Box v1.6 (bWAPP)</td><td id="Z@eG" class="">Deliberately vulnerable target machine hosting bWAPP.</td><td id="eu&gt;n" class=""><a href="https://sourceforge.net/projects/bwapp/files/bee-box/">Bee-Box Download</a></td></tr></tbody></table><h2 id="b6e45457-8171-82d1-afb6-017c96fb39f3" class="" dir="auto">4.2 Downloading the Required Software</h2><h3 id="c5245457-8171-8310-a0bd-816e17172308" class="" dir="auto"><strong>Step 1: Download and Install Oracle VirtualBox</strong></h3><ol type="1" id="d9745457-8171-8230-b146-0118d105a84d" class="numbered-list" start="1" dir="auto"><li>Visit the <a href="https://www.virtualbox.org/wiki/Downloads">official VirtualBox download page</a>.</li></ol><ol type="1" id="db745457-8171-83ae-8dba-01d72921cc61" class="numbered-list" start="2" dir="auto"><li>Under <strong>VirtualBox Platform Packages</strong>, select <strong>Windows hosts</strong>.</li></ol><ol type="1" id="8fe45457-8171-83d6-8206-81c77983f3c7" class="numbered-list" start="3" dir="auto"><li>Download the installer and follow the setup wizard to install VirtualBox.</li></ol><ol type="1" id="8ac45457-8171-8227-a9bb-81e34d2f2fbd" class="numbered-list" start="4" dir="auto"><li>Launch Oracle VirtualBox and verify that VirtualBox Manager opens.<em>Figure 4.1: Downloading and installing Oracle VirtualBox.</em></li></ol><figure id="06d45457-8171-829b-b9a3-8117930d4bb3" class="image" data-notion-image="images/image.png" dir="ltr"><a href="images/image.png"><img style="width:703.9931030273438px" src="images/image.png"/></a></figure><figure id="43545457-8171-8092-bcdc-da0a7fe2f914" class="image" style="text-align:center" data-notion-image="images/image%201.png" dir="ltr"><a href="images/image%201.png"><img style="width:480px" src="images/image%201.png"/></a></figure><div dir="auto"><figure id="43745457-8171-805a-9c40-eddb95278a7d" class="image" style="text-align:center" data-notion-image="images/image%202.png" dir="ltr"><a href="images/image%202.png"><img style="width:480px" src="images/image%202.png"/></a></figure></div><div dir="auto"><figure id="43745457-8171-80c3-abb4-d17bc6150588" class="image" style="text-align:center" data-notion-image="images/image%203.png" dir="ltr"><a href="images/image%203.png"><img style="width:474.01043701171875px" src="images/image%203.png"/></a></figure></div><div dir="auto"><figure id="43745457-8171-8075-9852-c85e6d012f0c" class="image" style="text-align:center" data-notion-image="images/image%204.png" dir="ltr"><a href="images/image%204.png"><img style="width:474.01043701171875px" src="images/image%204.png"/></a></figure></div><figure id="43745457-8171-80b6-b529-c42b71383cc0" class="image" data-notion-image="images/image%205.png" dir="ltr"><a href="images/image%205.png"><img style="width:471.0069580078125px" src="images/image%205.png"/></a></figure><div dir="auto"><figure id="43745457-8171-8055-98f3-d740bfba2d05" class="image" style="text-align:center" data-notion-image="images/image%206.png" dir="ltr"><a href="images/image%206.png"><img style="width:476.0069580078125px" src="images/image%206.png"/></a></figure></div><div dir="auto"></div><h3 id="64345457-8171-8372-a836-01825fc4cb94" class="" dir="auto"><strong>Step 2: Download the Prebuilt Kali Linux VirtualBox Image</strong></h3><ol type="1" id="38c45457-8171-83a5-9a90-01c0bf4d53af" class="numbered-list" start="1" dir="auto"><li>Visit <a href="https://www.kali.org/get-kali/#kali-virtual-machines">Kali Linux – Pre-built Virtual Machines</a>.</li></ol><ol type="1" id="43545457-8171-81bc-b509-f082edd0ad0e" class="numbered-list" start="2" dir="auto"><li>Select the <strong>VirtualBox</strong> option for the <strong>64-bit (AMD64)</strong> architecture.</li></ol><ol type="1" id="04b45457-8171-8214-8b64-017c2a17e572" class="numbered-list" start="3" dir="auto"><li>Download the compressed virtual machine archive (<code>.7z</code>).</li></ol><ol type="1" id="43545457-8171-81f8-954e-ce22cdabbd81" class="numbered-list" start="4" dir="auto"><li>An installer ISO is <strong>not</strong> required because the downloaded image is already configured for VirtualBox.</li></ol><figure id="43545457-8171-81b0-b5fe-e6847d507b4e" class="image" data-notion-image="images/image%207.png" dir="ltr"><a href="images/image%207.png"><img src="images/image%207.png"/></a></figure><p id="43545457-8171-8123-ad2f-d936784d2924" class="" dir="auto"><em>Figure 4.2: Downloading the prebuilt Kali Linux VirtualBox image.</em></p><h3 id="f2c45457-8171-83a0-b739-815d21fc8fe2" class="" dir="auto"><strong>Step 3: Download the Bee-Box Virtual Machine</strong></h3><ol type="1" id="3df45457-8171-837b-93b8-81cacc34826e" class="numbered-list" start="1" dir="auto"><li>Visit the <a href="https://sourceforge.net/projects/bwapp/files/bee-box/">Bee-Box download page</a>.</li></ol><ol type="1" id="43545457-8171-81c1-8744-e7ab18659454" class="numbered-list" start="2" dir="auto"><li>Download <code>bee-box_v1.6.7z</code>, containing the vulnerable bWAPP environment.</li></ol><ol type="1" id="43545457-8171-81f3-aea4-c08437ba3e23" class="numbered-list" start="3" dir="auto"><li>Keep the archive ready for the Bee-Box configuration steps.</li></ol><figure id="49d45457-8171-83ff-be77-01bb17103f94" class="image" data-notion-image="images/image%208.png" dir="ltr"><a href="images/image%208.png"><img style="width:703.9931030273438px" src="images/image%208.png"/></a></figure><p id="43545457-8171-81a9-952e-dfc5e4e76f41" class="" dir="auto"><em>Figure 4.3: Downloading the Bee-Box virtual machine archive.</em></p><h2 id="a5b45457-8171-82d4-94e4-011dc1a6b97f" class="" dir="auto">4.3 Kali Linux Virtual Machine Setup</h2><h3 id="b5345457-8171-82a0-8c04-01ab14e69c3c" class="" dir="auto"><strong>Step 4: Extract the Kali Virtual Machine Archive</strong></h3><ol type="1" id="af745457-8171-83e9-84d8-0191d552e4aa" class="numbered-list" start="1" dir="auto"><li>Open the folder containing the downloaded Kali Linux <code>.7z</code> archive.</li></ol><ol type="1" id="dc245457-8171-83bc-a6ce-01e48a367d4d" class="numbered-list" start="2" dir="auto"><li>Right-click the archive and extract it using <strong>7-Zip</strong> or another compatible extractor.</li></ol><ol type="1" id="1a145457-8171-82a9-916b-81e4b8122bfb" class="numbered-list" start="3" dir="auto"><li>Open the extracted folder and locate the <code>.vbox</code> VirtualBox machine configuration file and its associated virtual disk.</li></ol><ol type="1" id="43545457-8171-81ee-9a50-f9e6d1f79054" class="numbered-list" start="4" dir="auto"><li>Keep all extracted machine files together in the same folder.</li></ol><div dir="auto"><figure id="43745457-8171-8087-8ae3-dcd9a83855da" class="image" data-notion-image="images/image%209.png" dir="ltr"><a href="images/image%209.png"><img style="width:704.0104370117188px" src="images/image%209.png"/></a></figure></div><figure id="43545457-8171-8178-b2cd-e2a8ec30a806" class="image" data-notion-image="images/image%2010.png" dir="ltr"><a href="images/image%2010.png"><img src="images/image%2010.png"/></a></figure><p id="00045457-8171-8297-ae65-81a7bb3af666" class="" dir="auto"><em>Figure 4.4: Extracting the Kali Linux VirtualBox machine files.</em></p><h3 id="ea245457-8171-8286-8746-014e71498449" class="" dir="auto"><strong>Step 5: Add the Existing Kali Machine to VirtualBox</strong></h3><ol type="1" id="3f045457-8171-8337-8d1e-8120f67b129d" class="numbered-list" start="1" dir="auto"><li>Open <strong>Oracle VirtualBox Manager</strong>.</li></ol><ol type="1" id="2d145457-8171-83d5-8c70-012c13446969" class="numbered-list" start="2" dir="auto"><li>Select <strong>Machine → Add</strong> (or use the available Add option).</li></ol><ol type="1" id="17d45457-8171-8287-bfe2-8149b892a3ff" class="numbered-list" start="3" dir="auto"><li>Browse to the extracted Kali folder and select the <code>.vbox</code> file.</li></ol><ol type="1" id="43545457-8171-8117-a2c3-fdbfedbb59d0" class="numbered-list" start="4" dir="auto"><li>Confirm that the Kali Linux machine now appears in VirtualBox Manager.</li></ol><figure id="43545457-8171-81a5-b2ec-fb3931e67bda" class="image" data-notion-image="images/image%2011.png" dir="ltr"><a href="images/image%2011.png"><img src="images/image%2011.png"/></a></figure><figure id="43545457-8171-813b-9c60-d2b9a8a366ce" class="image" data-notion-image="images/image%2012.png" dir="ltr"><a href="images/image%2012.png"><img src="images/image%2012.png"/></a></figure><p id="f9045457-8171-822c-af70-0158418fe276" class="" dir="auto"><em>Figure 4.5: Registering the existing Kali Linux virtual machine in VirtualBox.</em></p><h3 id="92d45457-8171-839b-9d25-016247e3a16d" class="" dir="auto"><strong>Step 6: Review Kali Virtual Machine Settings</strong></h3><ol type="1" id="a9445457-8171-83e8-abc7-8110e45f66af" class="numbered-list" start="1" dir="auto"><li>Select the Kali Linux machine in VirtualBox and open <strong>Settings</strong>.</li></ol><ol type="1" id="2c745457-8171-83e1-ae16-817564af398b" class="numbered-list" start="2" dir="auto"><li>Under <strong>System</strong>, allocate approximately <strong>4096 MB (4 GB) RAM</strong> and <strong>2 virtual CPUs</strong>, if supported by the host computer.</li></ol><ol type="1" id="d4945457-8171-8383-bf6f-01093703e153" class="numbered-list" start="3" dir="auto"><li>Under <strong>Display</strong>, verify the graphics settings and adjust video memory if necessary.</li></ol><ol type="1" id="5b445457-8171-8380-a3e7-01cbf5f9333d" class="numbered-list" start="4" dir="auto"><li>Do not create a new virtual hard disk or attach an installer ISO; the prebuilt machine already includes its virtual disk.</li></ol><ol type="1" id="fe545457-8171-82ed-b0b8-818a4425fcff" class="numbered-list" start="5" dir="auto"><li>Save the configuration.</li></ol><figure id="43545457-8171-81ed-b58b-e0c98e4c3a6c" class="image" data-notion-image="images/image%2013.png" dir="ltr"><a href="images/image%2013.png"><img src="images/image%2013.png"/></a></figure><figure id="43545457-8171-8156-8eb4-e0abc57bf72b" class="image" data-notion-image="images/image%2014.png" dir="ltr"><a href="images/image%2014.png"><img src="images/image%2014.png"/></a></figure><figure id="43545457-8171-81d1-a5f8-fc6758272c92" class="image" data-notion-image="images/image%2015.png" dir="ltr"><a href="images/image%2015.png"><img src="images/image%2015.png"/></a></figure><p id="73b45457-8171-82ad-9d9d-817c1f84376d" class="" dir="auto"><em>Figure 4.6: Reviewing the hardware allocation of the prebuilt Kali machine.</em></p><h3 id="ff145457-8171-82c2-a226-010fe2921328" class="" dir="auto"><strong>Step 7: Start Kali Linux and Sign In</strong></h3><ol type="1" id="77545457-8171-83e3-8234-81ee5fedb89c" class="numbered-list" start="1" dir="auto"><li>In VirtualBox Manager, select the registered Kali Linux machine and click <strong>Start</strong>.</li></ol><ol type="1" id="48445457-8171-83b6-ab46-0170ed9873b4" class="numbered-list" start="2" dir="auto"><li>Allow Kali Linux to boot to the login screen.</li></ol><ol type="1" id="e5b45457-8171-83e7-bc4f-81ad8624c6d3" class="numbered-list" start="3" dir="auto"><li>Sign in using the default credentials supplied with the official prebuilt image: username <code>kali</code> and password <code>kali</code>.</li></ol><ol type="1" id="43545457-8171-8113-a24a-e6aae71427d6" class="numbered-list" start="4" dir="auto"><li>Verify that the Kali Linux desktop loads successfully.</li></ol><figure id="43545457-8171-8145-b014-dff206876f16" class="image" data-notion-image="images/image%2016.png" dir="ltr"><a href="images/image%2016.png"><img src="images/image%2016.png"/></a></figure><p id="1e745457-8171-82e4-a966-0160bc37882a" class="" dir="auto"><em>Figure 4.7: Successfully starting the prebuilt Kali Linux virtual machine.</em></p><h3 id="8c945457-8171-83ce-94fa-811016f3a894" class="" dir="auto"><strong>Step 8: Verify Kali Linux Network Interfaces</strong></h3><ol type="1" id="c0a45457-8171-82e3-a431-815d559c5b96" class="numbered-list" start="1" dir="auto"><li>Open the Kali Linux terminal using <code>Ctrl + Alt + T</code>.</li></ol><ol type="1" id="82d45457-8171-8388-915e-0107ffc5a677" class="numbered-list" start="2" dir="auto"><li>Run <code>ip a</code> to view the available network interfaces and assigned IP addresses.</li></ol><ol type="1" id="20d45457-8171-8222-ab25-81a29525a8ca" class="numbered-list" start="3" dir="auto"><li>Record the displayed interface information. Connectivity with Bee-Box will be verified after both virtual machines are configured.</li></ol><figure id="43545457-8171-81e3-bdef-fc5dedd09a1a" class="image" data-notion-image="images/image%2017.png" dir="ltr"><a href="images/image%2017.png"><img src="images/image%2017.png"/></a></figure><p id="1af45457-8171-827c-94f5-010306b83b28" class="" dir="auto"><em>Figure 4.8: Viewing Kali Linux network interfaces and IP addresses.</em></p><h2 id="43545457-8171-81d5-adad-fde88c4a9594" class="" dir="auto">4.4 Bee-Box Virtual Machine Setup</h2><h3 id="e1445457-8171-8316-993f-817527616a0d" class="" dir="auto"><strong>Step 9: Extract the Bee-Box Virtual Machine Files</strong></h3><ul id="d5e45457-8171-8276-bedd-815264887ff6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the <strong>Downloads</strong> folder and locate the downloaded <code>bee-box_v1.6.7z</code> archive.</li></ul><ul id="03745457-8171-82fe-9520-0145be76d4f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Right-click the archive and select <strong>Extract to &quot;bee-box_v1.6&quot;</strong> using WinRAR, 7-Zip, or any compatible extraction software.</li></ul><ul id="7c245457-8171-82b2-aa93-81b7a584540a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wait for the extraction process to complete.</li></ul><ul id="f1f45457-8171-8245-b9c9-81b70d34384d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the extracted folder and locate the <code>bee-box.vmdk</code> virtual disk file.</li></ul><ul id="f5645457-8171-8307-b7c7-01116ae67a2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Keep all extracted files in the same folder, including the numbered VMDK disk segments.</li></ul><div dir="auto"><figure id="43745457-8171-800e-ab00-cffda40dfd13" class="image" data-notion-image="images/image%2018.png" dir="ltr"><a href="images/image%2018.png"><img style="width:703.9931030273438px" src="images/image%2018.png"/></a></figure></div><figure id="69845457-8171-8213-9623-019c8511f61a" class="image" data-notion-image="images/b5fb19e1-69b7-4e73-ba8f-88946d1318b3.png" dir="ltr"><a href="images/b5fb19e1-69b7-4e73-ba8f-88946d1318b3.png"><img style="width:527.5440976933514px" src="images/b5fb19e1-69b7-4e73-ba8f-88946d1318b3.png"/></a></figure><p id="4d345457-8171-83da-8d0c-01aedd06c98f" class="" dir="auto"><em>Figure 4.9: Extracting the bee-box archive and locating the virtual hard disk for VirtualBox.</em></p><h3 id="22b45457-8171-8232-ae59-015760542ce9" class="" dir="auto"><strong>Step 10: Create a New Virtual Machine for Bee-Box</strong></h3><ul id="6a945457-8171-82a3-ad70-01c985728e8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <strong>Oracle VirtualBox</strong> on the Windows laptop.</li></ul><ul id="5bf45457-8171-8245-9d01-01764afc220a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>New</strong> button to create a virtual machine.</li></ul><ul id="aa845457-8171-826b-add4-811eda648ccf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>bee-box</code> as the virtual machine name.</li></ul><ul id="89145457-8171-83a1-ba80-81f4860f4367" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>Linux</strong> as the operating system.</li></ul><ul id="aa145457-8171-8221-889b-81d1910c2c35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Set <strong>OS Distribution</strong> to <strong>Ubuntu</strong> and <strong>OS Version</strong> to <strong>Ubuntu (64-bit)</strong>.</li></ul><ul id="81445457-8171-8271-b5ec-01f8ab4e02ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Leave the <strong>ISO Image</strong> field empty and click <strong>Next</strong> to continue.</li></ul><figure id="e1145457-8171-821a-98d8-819d27b677e9" class="image" data-notion-image="images/image%2019.png" dir="ltr"><a href="images/image%2019.png"><img style="width:703.9931030273438px" src="images/image%2019.png"/></a></figure><p id="e8445457-8171-835e-9f3b-01f32f25b92b" class="" dir="auto"><em>Figure 4.10: Creating a new bee-box virtual machine in Oracle VirtualBox.</em></p><h3 id="74945457-8171-83c9-851b-8155dd8526ac" class="" dir="auto"><strong>Step 11: Configure Bee-Box Virtual Machine Hardware</strong></h3><ul id="ea445457-8171-82dd-8e46-01c4a574db59" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In the <strong>Hardware</strong> configuration window, set <strong>Base Memory</strong> to <code>2048 MB (2 GB)</code> or higher, depending on the available system RAM.</li></ul><ul id="d0845457-8171-8303-9013-01f31372aac2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Leave <strong>Enable EFI</strong> unchecked.</li></ul><ul id="c0845457-8171-8346-83a7-0141c05b004a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Next</strong> to proceed to the virtual hard disk configuration.</li></ul><figure id="01b45457-8171-8326-b2d5-817cda1e5bae" class="image" data-notion-image="images/image%2020.png" dir="ltr"><a href="images/image%2020.png"><img style="width:704.0104370117188px" src="images/image%2020.png"/></a></figure><p id="f3645457-8171-83e4-9a65-81e687b26c9d" class="" dir="auto"><em>Figure 4.11: Allocating RAM and CPU resources for the bee-box virtual machine.</em></p><h3 id="5ca45457-8171-830b-b782-811472ac1918" class="" dir="auto"><strong>Step 12: Attach the Existing Bee-Box Virtual Hard Disk</strong></h3><ul id="fac45457-8171-82f5-a086-817939944844" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select the <strong>bee-box</strong> virtual machine and click <strong>Settings → Storage</strong>.</li></ul><ul id="61145457-8171-833b-8b14-0194091048b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Under <strong>Controller: SATA</strong>, click the <strong>Add Hard Disk (+)</strong> icon and select <strong>Choose a Disk File</strong>.</li></ul><ul id="d6745457-8171-839a-80e7-8108c06fc465" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Browse to the extracted bee-box folder and select the main <code>bee-box.vmdk</code> file (approximately 1 KB).</li></ul><ul id="89345457-8171-821b-adbe-01f9099bf81e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Open → Choose → OK</strong> to attach the disk.</li></ul><figure id="e5a45457-8171-829d-9485-81b011ae97e0" class="image" data-notion-image="images/image%2021.png" dir="ltr"><a href="images/image%2021.png"><img style="width:703.9931030273438px" src="images/image%2021.png"/></a></figure><figure id="c8d45457-8171-82d0-b72c-8153f98fb048" class="image" data-notion-image="images/5310073a-ccde-4118-981a-f155deebbc35.png" dir="ltr"><a href="images/5310073a-ccde-4118-981a-f155deebbc35.png"><img style="width:426.8346456692913px" src="images/5310073a-ccde-4118-981a-f155deebbc35.png"/></a></figure><figure id="27445457-8171-822f-a574-81df019b2e2c" class="image" data-notion-image="images/image%2022.png" dir="ltr"><a href="images/image%2022.png"><img style="width:703.9931030273438px" src="images/image%2022.png"/></a></figure><p id="ffb45457-8171-82aa-bf2c-010ae0778664" class="" dir="auto"><em>Figure 4.12: Attaching the existing bee-box virtual hard disk through VirtualBox Storage settings.</em></p><h3 id="4c945457-8171-835e-a398-81637ce9c775" class="" dir="auto"><strong>Step 13: Start the Bee-Box Virtual Machine</strong></h3><ul id="d8945457-8171-821c-accf-81850e89fe0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Oracle VirtualBox Manager</strong>, select the <strong>bee-box</strong> virtual machine.</li></ul><ul id="b1a45457-8171-8260-b2ac-813e704fc618" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify that <code>bee-box.vmdk</code> is attached under <strong>Storage → SATA Port 0</strong>.</li></ul><ul id="db145457-8171-83e9-a099-816037748e90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the green <strong>Start</strong> button to boot bee-box.</li></ul><ul id="c1045457-8171-832a-8361-8180143e4d11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wait for the Ubuntu desktop or login screen to appear.</li></ul><figure id="b9845457-8171-820d-965d-01e2ae04ab5f" class="image" data-notion-image="images/image%2023.png" dir="ltr"><a href="images/image%2023.png"><img style="width:704.0104370117188px" src="images/image%2023.png"/></a></figure><p id="5ca45457-8171-8276-9cd6-0195f63c1e4e" class="" dir="auto"><em>Figure 4.13: Starting the bee-box virtual machine and accessing its Ubuntu desktop.</em></p><h2 id="43545457-8171-8131-ab80-d3cfe8d6a8d5" class="" dir="auto">4.5 Network Configuration and Connectivity</h2><h3 id="63a45457-8171-822f-9cfb-8116b7793ec9" class="" dir="auto"><strong>Step 14: Configure Network Adapters for Kali Linux and Bee-Box</strong></h3><ul id="43745457-8171-80df-aeae-cad779f19c5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Shut down both <strong>Kali Linux</strong> and <strong>bee-box</strong> virtual machines.</li></ul><ul id="43745457-8171-80c0-a01c-faf77039f941" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In VirtualBox Manager, select <strong>Kali_linux</strong> and click <strong>Settings → Network → Adapter 1</strong>.</li></ul><ul id="43745457-8171-80c2-97d9-e73cc4222331" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Change <strong>Attached to</strong> from <code>NAT</code> to <strong>Bridged Adapter</strong> </li></ul><ul id="43745457-8171-8004-885a-f262f9762f4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>OK</strong> to save the configuration.</li></ul><ul id="43745457-8171-80fb-aea4-e3fdd3af5a9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Repeat the same steps for <strong>bee-box</strong>, selecting the <strong>same physical network interface</strong>.</li></ul><figure id="43745457-8171-80f7-a14f-dde1457972d1" class="image" data-notion-image="images/image%2024.png" dir="ltr"><a href="images/image%2024.png"><img style="width:528px" src="images/image%2024.png"/></a></figure><p id="69e45457-8171-8395-afe6-01e9139c8d93" class="" dir="auto"><em>Figure 4.14: Configuring Kali Linux and bee-box to communicate through the same  network.</em></p><h3 id="32045457-8171-8294-83e1-0131c2c0fdb8" class="" dir="auto"><strong>Step 15: Verify IP Addresses and Network Connectivity</strong></h3><ul id="78045457-8171-83e9-8150-813e6e879934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Start both <strong>Kali Linux</strong> and <strong>bee-box</strong> virtual machines.</li></ul><ul id="04845457-8171-822b-93d3-811f147e31b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the terminal in Kali Linux and run <code>ip a</code> to check its IP address.</li></ul><ul id="61845457-8171-835a-982e-81d765ed2fba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the terminal in bee-box and run <code>ifconfig</code> to check its IP address.</li></ul><ul id="9ea45457-8171-8255-ab11-811f0e840066" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ensure both machines are connected to the same network, with IP addresses in the same subnet (e.g., Kali: <code>192.168.56.101</code>, bee-box: <code>192.168.56.102</code>). The IP addresses may vary depending on the network configuration.</li></ul><figure id="80145457-8171-82f3-9055-015d2183ab1e" class="image" data-notion-image="images/image%2025.png" dir="ltr"><a href="images/image%2025.png"><img style="width:704.0104370117188px" src="images/image%2025.png"/></a></figure><figure id="ec345457-8171-8209-a343-014cd9c30763" class="image" data-notion-image="images/image%2026.png" dir="ltr"><a href="images/image%2026.png"><img style="width:704.0104370117188px" src="images/image%2026.png"/></a></figure><p id="09945457-8171-825b-b3fd-81b16c269b36" class="" dir="auto"><em>Figure 4.15: Verifying network connectivity between Kali Linux and bee-box using their assigned IP addresses.</em></p><h1 id="1a345457-8171-8234-8fd5-013695832b49" class="" dir="auto"><strong>5. Attack Walkthrough: Broken Authentication - Logout Management</strong></h1><h2 id="43545457-8171-81ee-b31d-d624369221e3" class="" dir="auto">5.1 Initial Access and Low Security Test</h2><h3 id="03f45457-8171-8293-b137-81f3b5f7e00e" class="" dir="auto"><strong>Step 1: Access the bWAPP Application</strong></h3><ul id="32b45457-8171-83f0-98f7-01ff1fcd4fa6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Start both <strong>Kali Linux</strong> and <strong>bee-box</strong> virtual machines in Oracle VirtualBox.</li></ul><ul id="4d245457-8171-8293-8228-818eb9c17fd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <strong>Firefox</strong> inside Kali Linux.</li></ul><ul id="9c445457-8171-8255-8ceb-015ca66176a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>http://&lt;bee-box-IP&gt;/</code> in the address bar, replacing <code>&lt;bee-box-IP&gt;</code> with the actual IP address of bee-box.</li></ul><ul id="a2845457-8171-8211-a167-01ab271484c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Press <strong>Enter</strong> to access the bWAPP homepage.</li></ul><figure id="c3145457-8171-82f5-8af9-8165a08cb4e1" class="image" data-notion-image="images/image%2027.png" dir="ltr"><a href="images/image%2027.png"><img style="width:704.0104370117188px" src="images/image%2027.png"/></a></figure><p id="d6245457-8171-830d-b65c-01f05471dde3" class="" dir="auto"><em>Figure 5.1: Accessing the bWAPP application through Firefox in Kali Linux.</em></p><h3 id="f0945457-8171-8282-8e49-81e20cc82ac3" class="" dir="auto"><strong>Step 2: Log In to the bWAPP Application</strong></h3><ul id="3fb45457-8171-827e-ab61-019af57a20e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">On the bWAPP homepage, locate the <strong>Login</strong> section.</li></ul><ul id="16645457-8171-8246-a28b-810e7d6b8c3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>bee</code> in the <strong>Username</strong> field.</li></ul><ul id="5ec45457-8171-83aa-9da8-01620ff07bbf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>bug</code> in the <strong>Password</strong> field.</li></ul><ul id="4c845457-8171-821a-ac46-0114cc106aa6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>Login</strong> button to access the bWAPP portal.</li></ul><figure id="84845457-8171-8225-be79-013ea7099e2a" class="image" data-notion-image="images/image%2028.png" dir="ltr"><a href="images/image%2028.png"><img style="width:704.0104370117188px" src="images/image%2028.png"/></a></figure><p id="e8a45457-8171-83cf-952a-01fdda5b23b8" class="" dir="auto"><em>Figure 5.2: Logging into the bWAPP application using the default credentials.</em></p><h3 id="4b645457-8171-8213-89cf-015a676251fe" class="" dir="auto"><strong>Step 3: Select the Logout Management Vulnerability</strong></h3><ul id="cfe45457-8171-83d2-b053-01225825b333" class="bulleted-list" dir="auto"><li style="list-style-type:disc">After logging in, locate the <strong>Bugs</strong> dropdown menu on the bWAPP portal.</li></ul><ul id="cdb45457-8171-82b1-bdad-01762f0f79bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>A2 - Broken Auth. &amp; Session Mgmt. → Broken Authentication - Logout Management</strong>.</li></ul><ul id="b4845457-8171-8272-bd05-81f0d57b2d25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Set the <strong>Security Level</strong> to <strong>Low</strong> and click <strong>Set</strong> to apply it.</li></ul><ul id="dbe45457-8171-8285-a839-81219971d095" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click the <strong>Hack</strong> button to open the vulnerable page containing the <strong>Logout</strong> link.</li></ul><figure id="f3045457-8171-826b-9c84-81af39696fbb" class="image" data-notion-image="images/image%2029.png" dir="ltr"><a href="images/image%2029.png"><img style="width:703.9931030273438px" src="images/image%2029.png"/></a></figure><p id="86b45457-8171-8272-b3a7-01d955de9aad" class="" dir="auto"><em>Figure 5.3: Selecting the Broken Authentication - Logout Management vulnerability at Low security level.</em></p><h3 id="efe45457-8171-8341-bd1d-0120af17255f" class="" dir="auto"><strong>Step 4: Open the Logout Management Page</strong></h3><ul id="06345457-8171-83f9-934c-0126b27d629c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">After clicking <strong>Hack</strong>, the <strong>Broken Authentication - Logout Management</strong> page will appear.</li></ul><ul id="0b445457-8171-82de-b63b-01815c4623a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Locate the <strong>Logout</strong> link displayed on the page.</li></ul><ul id="24745457-8171-83ac-b731-812c7b217fa7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Copy the current page URL from the browser&#x27;s address bar to use later when testing session access after logout.</li></ul><ul id="c2245457-8171-83cd-9a80-81a27b2f7180" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Do not click <strong>Logout</strong> yet.</li></ul><figure id="22745457-8171-82b7-b509-015fa60f4ef0" class="image" data-notion-image="images/image%2030.png" dir="ltr"><a href="images/image%2030.png"><img style="width:703.9931030273438px" src="images/image%2030.png"/></a></figure><p id="2e145457-8171-8371-8778-01e87b9f5e32" class="" dir="auto"><em>Figure 5.4: Identifying the Logout link and recording the protected page URL before testing session invalidation.</em></p><h3 id="b7645457-8171-83a1-ac16-01cc524cf52b" class="" dir="auto"><strong>Step 5: Launch Burp Suite in Kali Linux</strong></h3><ul id="ec045457-8171-830c-a9b6-81672c08ea5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the <strong>Applications Menu</strong> in Kali Linux and search for <strong>Burp Suite</strong>.</li></ul><ul id="e2845457-8171-82b9-89b0-819ac442cc9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Burp Suite</strong> to launch the application.</li></ul><ul id="4b345457-8171-8234-9524-81d05dd1f2e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Select <strong>Temporary project</strong> and click <strong>Next</strong>.</li></ul><ul id="02b45457-8171-8283-8fde-81cf7f1f9219" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Choose <strong>Use Burp defaults</strong> and click <strong>Start Burp</strong>.</li></ul><ul id="f3a45457-8171-8267-b3f0-01f80358f283" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Wait for the Burp Suite dashboard to appear.</li></ul><figure id="f9a45457-8171-8208-b300-811ff35392b7" class="image" data-notion-image="images/image%2031.png" dir="ltr"><a href="images/image%2031.png"><img style="width:704.0104370117188px" src="images/image%2031.png"/></a></figure><figure id="18f45457-8171-83f0-b0b4-01808aad5a5b" class="image" data-notion-image="images/image%2032.png" dir="ltr"><a href="images/image%2032.png"><img style="width:703.9931030273438px" src="images/image%2032.png"/></a></figure><p id="37045457-8171-8320-8960-01db6dc047a7" class="" dir="auto"><em>Figure 5.5: Launching Burp Suite and configuring a temporary project for HTTP request analysis.</em></p><h3 id="f3845457-8171-82c6-b22b-01f3dc1c8825" class="" dir="auto"><strong>Step 6: Open Burp Suite&#x27;s Built-in Browser</strong></h3><ul id="b3e45457-8171-82a9-aa69-019690393830" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In Burp Suite, navigate to <strong>Proxy → Intercept</strong>.</li></ul><ul id="4c945457-8171-8313-b729-813681af1d04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Open browser</strong> to launch Burp Suite&#x27;s built-in browser.</li></ul><ul id="2c345457-8171-8387-802b-81ce03c4ff10" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Enter <code>http://&lt;bee-box-IP&gt;/</code> in the address bar.</li></ul><ul id="18145457-8171-8208-8113-016cd6d46cfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Log in using <code>bee</code> / <code>bug</code> and open <strong>Broken Authentication - Logout Management</strong> at <strong>Low</strong> security level.</li></ul><figure id="8ce45457-8171-8303-8038-017edc9772e7" class="image" data-notion-image="images/image%2033.png" dir="ltr"><a href="images/image%2033.png"><img style="width:703.9931030273438px" src="images/image%2033.png"/></a></figure><figure id="ae045457-8171-8314-bdfe-8106efe18410" class="image" data-notion-image="images/image%2034.png" dir="ltr"><a href="images/image%2034.png"><img style="width:703.9931030273438px" src="images/image%2034.png"/></a></figure><p id="3b245457-8171-8318-95ac-814a07797514" class="" dir="auto"><em>Figure 5.6: Opening Burp Suite&#x27;s browser to access the Logout Management vulnerability.</em></p><h3 id="f3545457-8171-827d-8000-0145f0a47210" class="" dir="auto"><strong>Step 7: Capture the Authenticated Request</strong></h3><ul id="b1845457-8171-82f7-8b39-81eac9949fc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → Intercept</strong>, ensure <strong>Intercept is off</strong>.</li></ul><ul id="eef45457-8171-83aa-81f4-8124aef87a3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <strong>Proxy → HTTP history</strong>, refresh the Logout Management page in Burp&#x27;s browser, and locate the latest <code>GET /bWAPP/ba_logout.php</code> request.</li></ul><figure id="30845457-8171-8222-8491-8199a844c5b5" class="image" data-notion-image="images/image%2035.png" dir="ltr"><a href="images/image%2035.png"><img style="width:703.9931030273438px" src="images/image%2035.png"/></a></figure><p id="a4c45457-8171-8236-9ce3-01a198d83df1" class="" dir="auto"><em>Figure 5.7: Capturing the authenticated Logout Management request before logout.</em></p><h3 id="49c45457-8171-8337-b7da-81d332964063" class="" dir="auto"><strong>Step 8: Send the Authenticated Request to Burp Repeater</strong></h3><ul id="45b45457-8171-8373-8b39-8194206df6d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → HTTP history</strong>, right-click the latest <code>GET /bWAPP/ba_logout.php</code> request and select <strong>Send to Repeater</strong>.</li></ul><ul id="ff345457-8171-82ee-8c55-815cc5ddb755" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open the <strong>Repeater</strong> tab and click <strong>Send</strong> while still logged in. Verify that the response shows <code>HTTP/1.1 200 OK</code> and contains the <strong>Logout Management</strong> page.</li></ul><figure id="0fc45457-8171-836d-ab5c-018251fdb8f0" class="image" data-notion-image="images/image%2036.png" dir="ltr"><a href="images/image%2036.png"><img style="width:704.0104370117188px" src="images/image%2036.png"/></a></figure><figure id="38945457-8171-82fc-8efc-0162c074d7e3" class="image" data-notion-image="images/image%2037.png" dir="ltr"><a href="images/image%2037.png"><img style="width:704.0104370117188px" src="images/image%2037.png"/></a></figure><p id="60445457-8171-825b-81b7-81658eb3d2b0" class="" dir="auto"><em>Figure 5.8: Verifying that the authenticated session is valid before clicking Logout.</em></p><h3 id="b7645457-8171-839a-a1a5-01bfa4f5870d" class="" dir="auto"><strong>Step 9: Log Out of the bWAPP Application</strong></h3><ul id="a3045457-8171-834f-b6e8-01c73da4f60f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite&#x27;s browser</strong> and click the <strong>Logout</strong> link on the Logout Management page.</li></ul><ul id="12845457-8171-824b-972c-8168dfad3dca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Confirm the logout if prompted, and observe the page displayed afterward.</li></ul><figure id="18545457-8171-83d6-9a90-01675659c463" class="image" data-notion-image="images/image%2038.png" dir="ltr"><a href="images/image%2038.png"><img style="width:704.0104370117188px" src="images/image%2038.png"/></a></figure><p id="d6345457-8171-8341-b3c8-81f87f6e26cc" class="" dir="auto"><em>Figure 5.9: Logging out of the bWAPP application at Low security level.</em></p><h3 id="05745457-8171-82e3-b7f4-813bf4207c7e" class="" dir="auto"><strong>Step 10: Replay the Authenticated Request After Logout</strong></h3><ul id="6cc45457-8171-8268-9372-01e671cf17f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite → Repeater</strong> and select the previously saved <code>GET /bWAPP/ba_logout.php</code> request.</li></ul><ul id="26b45457-8171-8308-af86-815fa8a7ec71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Send</strong> again using the original <code>PHPSESSID</code> and examine the server&#x27;s response.</li></ul><figure id="fcc45457-8171-82b1-b35c-81d2abbc8685" class="image" data-notion-image="images/image%2039.png" dir="ltr"><a href="images/image%2039.png"><img style="width:704.0104370117188px" src="images/image%2039.png"/></a></figure><p id="91d45457-8171-83e1-ae7f-81c083b91a85" class="" dir="auto"><em>Figure 5.10: Replaying the original authenticated request to check whether the session remains valid after logout.</em></p><h3 id="57f45457-8171-8215-a663-014de699b8e8" class="" dir="auto"><strong>Step 11: Verify Session Access After Logout at Low Security</strong></h3><ul id="c6545457-8171-836b-8f88-8198fe569aac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Repeater</strong>, examine the response to the saved <code>GET /bWAPP/ba_logout.php</code> request after logout.</li></ul><ul id="3d645457-8171-82b5-9d62-818e610806b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Observe that the server returns <code>HTTP/1.1 200 OK</code> instead of redirecting to the login page.</li></ul><ul id="e0f45457-8171-828d-95bf-81e7a29458be" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Compare the response with the authenticated page captured before logout. The repeated <code>200 OK</code> response suggests that the old session request is still accepted at Low security.</li></ul><figure id="7d845457-8171-824b-9c60-016a03e62acf" class="image" data-notion-image="images/image%2040.png" dir="ltr"><a href="images/image%2040.png"><img style="width:703.9931030273438px" src="images/image%2040.png"/></a></figure><p id="ff545457-8171-826d-9b52-014ecde4008b" class="" dir="auto"><em>Figure 5.11: Verifying whether the previous session remains accessible after logout at Low security level.</em></p><h2 id="43545457-8171-81ea-bd78-c6e7ad34ac0b" class="" dir="auto">5.2 Medium Security Test</h2><h3 id="fc745457-8171-82c3-976b-01b0574acbba" class="" dir="auto"><strong>Step 12: Change the Security Level to Medium</strong></h3><ul id="5da45457-8171-825f-8d13-8177f9910c24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite&#x27;s browser</strong>, log in to bWAPP again using <code>bee</code> / <code>bug</code>, and set the <strong>Security Level</strong> to <strong>Medium</strong>.</li></ul><ul id="ac945457-8171-8276-b427-0156e99aadf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Set</strong> to apply the security level, then select <strong>Broken Authentication - Logout Management</strong> and click <strong>Hack</strong>.</li></ul><figure id="1de45457-8171-8271-bdc8-8198154b000d" class="image" data-notion-image="images/image%2041.png" dir="ltr"><a href="images/image%2041.png"><img style="width:703.9931030273438px" src="images/image%2041.png"/></a></figure><p id="67445457-8171-838b-a258-81ee94af4754" class="" dir="auto"><em>Figure 5.12: Configuring bWAPP to test Logout Management at Medium security level.</em></p><h3 id="92745457-8171-824e-a7f9-014637cddcf0" class="" dir="auto"><strong>Step 13: Capture and Verify the Authenticated Request at Medium Security</strong></h3><ul id="50145457-8171-820a-9728-019a97815619" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → HTTP history</strong>, refresh the Logout Management page and locate the latest <code>GET /bWAPP/ba_logout.php</code> request.</li></ul><ul id="bf745457-8171-8358-9553-018e402de493" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Right-click and select <strong>Send to Repeater</strong>, then click <strong>Send</strong>. Verify that <code>security_level=1</code> appears in the Cookie header and the response contains the Logout Management page.</li></ul><figure id="c5645457-8171-8228-82c8-01b2c71376fe" class="image" data-notion-image="images/image%2042.png" dir="ltr"><a href="images/image%2042.png"><img style="width:704.02783203125px" src="images/image%2042.png"/></a></figure><figure id="5eb45457-8171-82fe-afde-01855d2ff299" class="image" data-notion-image="images/image%2043.png" dir="ltr"><a href="images/image%2043.png"><img style="width:703.9931030273438px" src="images/image%2043.png"/></a></figure><p id="ba345457-8171-8288-b2c7-8172fb906ed3" class="" dir="auto"><em>Figure 5.13: Verifying the authenticated session at Medium security before logout.</em></p><h3 id="bdd45457-8171-83f5-8cac-817472f3b260" class="" dir="auto"><strong>Step 14: Log Out and Replay the Request at Medium Security</strong></h3><ul id="46745457-8171-8217-8229-8103b690c121" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite&#x27;s browser</strong> and click the <strong>Logout</strong> link on the Logout Management page.</li></ul><ul id="13445457-8171-82f5-8ec1-014ce276b917" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Go back to <strong>Burp Suite → Repeater</strong> and click <strong>Send</strong> again to replay the saved request using the original <code>PHPSESSID</code>.</li></ul><figure id="88e45457-8171-837a-b2d0-0143930cd75c" class="image" data-notion-image="images/image%2044.png" dir="ltr"><a href="images/image%2044.png"><img style="width:703.9931030273438px" src="images/image%2044.png"/></a></figure><figure id="40145457-8171-83b9-b147-01dd71da8fba" class="image" data-notion-image="images/image%2045.png" dir="ltr"><a href="images/image%2045.png"><img style="width:704.0104370117188px" src="images/image%2045.png"/></a></figure><p id="f0045457-8171-8247-9a7e-0181951adcc9" class="" dir="auto"><em>Figure 5.14: Testing whether the previous session remains valid after logout at Medium security level.</em></p><h3 id="72345457-8171-82be-88e2-81864e88dff0" class="" dir="auto"><strong>Step 15: Verify Session Access After Logout at Medium Security</strong></h3><ul id="95a45457-8171-83be-8690-01d54e6e6ea4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Repeater</strong>, examine the response and verify that it shows <code>HTTP/1.1 302 Found</code>.</li></ul><ul id="b9645457-8171-8382-becb-0160458f834f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Check the <strong>Location</strong> header for <code>login.php</code>, confirming that the old session is redirected to the login page.</li></ul><figure id="a0c45457-8171-83c8-aff7-81500ca3084e" class="image" data-notion-image="images/image%2046.png" dir="ltr"><a href="images/image%2046.png"><img style="width:704.0104370117188px" src="images/image%2046.png"/></a></figure><p id="ab745457-8171-8352-b57a-81a2e9439c26" class="" dir="auto"><em>Figure 5.15: Confirming that the previous session is no longer accepted after logout at Medium security level.</em></p><h2 id="43545457-8171-8136-b9c9-e819bae33199" class="" dir="auto">5.3 High Security Test</h2><h3 id="90645457-8171-82b5-837f-01530620103b" class="" dir="auto"><strong>Step 16: Change the Security Level to High</strong></h3><ul id="7cc45457-8171-825a-9575-01ffc18872e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite&#x27;s browser</strong>, log in to bWAPP using <code>bee</code> / <code>bug</code>, and change the <strong>Security Level</strong> to <strong>High</strong>.</li></ul><ul id="baf45457-8171-8352-a566-010ab3d65c2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Set</strong> to apply the security level, then select <strong>Broken Authentication - Logout Management</strong> and click <strong>Hack</strong>.</li></ul><figure id="a9645457-8171-82bf-ba89-810110f9d101" class="image" data-notion-image="images/image%2047.png" dir="ltr"><a href="images/image%2047.png"><img style="width:704.0104370117188px" src="images/image%2047.png"/></a></figure><p id="5a745457-8171-8341-a212-81a91c65bc9a" class="" dir="auto"><em>Figure 5.16: Configuring bWAPP to test Logout Management at High security level.</em></p><h3 id="c2c45457-8171-836f-a073-019016a90161" class="" dir="auto"><strong>Step 17: Capture and Verify the Authenticated Request at High Security</strong></h3><ul id="3b745457-8171-8214-992e-8197f5f6612c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Proxy → HTTP history</strong>, refresh the Logout Management page and locate the latest <code>GET /bWAPP/ba_logout.php</code> request.</li></ul><ul id="05645457-8171-83d5-ae12-0147357cad8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Right-click the request and select <strong>Send to Repeater</strong>.</li></ul><figure id="6e845457-8171-83a6-9a60-014cc8bad221" class="image" data-notion-image="images/image%2048.png" dir="ltr"><a href="images/image%2048.png"><img style="width:704.0104370117188px" src="images/image%2048.png"/></a></figure><figure id="73d45457-8171-82b0-88b6-812d4fbc7097" class="image" data-notion-image="images/image%2049.png" dir="ltr"><a href="images/image%2049.png"><img style="width:704.0104370117188px" src="images/image%2049.png"/></a></figure><p id="55a45457-8171-8250-8e7c-81d494616a32" class="" dir="auto"><em>Figure 5.17: Capturing and sending the authenticated Logout Management request to Burp Repeater at High security.</em></p><h3 id="02645457-8171-82fc-847f-01abbafd671c" class="" dir="auto"><strong>Step 18: Verify the Authenticated Request at High Security</strong></h3><ul id="7b545457-8171-827b-b6b6-81dfe6f9ff32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Open <strong>Burp Suite → Repeater</strong> and select the request sent from HTTP history.</li></ul><ul id="09245457-8171-834d-9c9b-8116e8c5925b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify that the <strong>Cookie</strong> header contains <code>security_level=2</code>.</li></ul><ul id="e0945457-8171-83b3-8b87-013eaea746ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Send</strong> and confirm that the response shows <code>HTTP/1.1 200 OK</code> with the Logout Management page.</li></ul><figure id="5e045457-8171-83bb-98b2-810414d3beda" class="image" data-notion-image="images/image%2050.png" dir="ltr"><a href="images/image%2050.png"><img style="width:703.9931030273438px" src="images/image%2050.png"/></a></figure><p id="43545457-8171-81c0-8c62-f4b518c6d11e" class="" dir="auto"><em>Figure 5.18: Verifying the authenticated Logout Management page at High security before logout.</em></p><h3 id="5c745457-8171-82b2-9754-812e0bf1c6ac" class="" dir="auto"><strong>Step 19: Log Out of bWAPP at High Security</strong></h3><ul id="f5045457-8171-83d3-812f-812594bb9c00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite&#x27;s browser</strong> and click the <strong>Logout</strong> link on the Logout Management page.</li></ul><ul id="d7e45457-8171-8256-9f0a-01a6910a20c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Confirm the logout if prompted and observe the page displayed afterward.</li></ul><figure id="d3c45457-8171-8221-8336-818bd6581cb0" class="image" data-notion-image="images/image%2051.png" dir="ltr"><a href="images/image%2051.png"><img style="width:703.9931030273438px" src="images/image%2051.png"/></a></figure><p id="a5a45457-8171-8202-96a9-81ae4bfc312b" class="" dir="auto"><em>Figure 5.19: Logging out of the bWAPP application at High security level.</em></p><h3 id="90945457-8171-829b-b368-8147e6ae0f8a" class="" dir="auto"><strong>Step 20: Replay the Authenticated Request After Logout at High Security</strong></h3><ul id="30845457-8171-8267-9502-81d0c3fd2776" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Return to <strong>Burp Suite → Repeater</strong> and select the previously saved <code>GET /bWAPP/ba_logout.php</code> request.</li></ul><ul id="33e45457-8171-82f7-88d5-81b5c8f6f563" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify that the original <code>PHPSESSID</code> and <code>security_level=2</code> remain unchanged.</li></ul><ul id="3df45457-8171-82b3-a089-811d5fff8fa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Click <strong>Send</strong> to replay the request after logout.</li></ul><ul id="08d45457-8171-836b-a204-81d7927fc6a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Examine the HTTP status and response in the <strong>Response</strong> panel.</li></ul><figure id="bb445457-8171-8298-b79f-8191356f5087" class="image" data-notion-image="images/image%2052.png" dir="ltr"><a href="images/image%2052.png"><img style="width:704.0104370117188px" src="images/image%2052.png"/></a></figure><p id="32a45457-8171-83e5-bd3b-0142f459c514" class="" dir="auto"><em>Figure 5.20: Testing whether the original session remains accessible after logout at High security level.</em></p><h3 id="eda45457-8171-834b-a982-014b20af61fb" class="" dir="auto"><strong>Step 21: Verify Session Access After Logout at High Security</strong></h3><ul id="4d045457-8171-8294-ac2d-018b7cf4163d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">In <strong>Burp Suite → Repeater</strong>, examine the response to the saved authenticated request after logout.</li></ul><ul id="80f45457-8171-82fc-8021-0142679dcc58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Observe the status <code>HTTP/1.1 302 Found</code> and the header <code>Location: login.php</code>.</li></ul><ul id="47845457-8171-8313-bb94-815c2eb735cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Record the result as <strong>Session Access Denied</strong> because the previous authenticated request is redirected to the login page at High security.</li></ul><figure id="b1f45457-8171-832e-8d0f-81c09a9a2ea7" class="image" data-notion-image="images/image%2053.png" dir="ltr"><a href="images/image%2053.png"><img style="width:703.9931030273438px" src="images/image%2053.png"/></a></figure><p id="07745457-8171-8276-bde7-0104a08317eb" class="" dir="auto"><em>Figure 5.21: Verifying whether the previous session remains accessible after logout at High security level.</em></p><h2 id="43545457-8171-815c-9781-cb8367888981" class="" dir="auto">5.4 Comparison of Results</h2><h3 id="05545457-8171-8290-ae1b-81d8946faece" class="" dir="auto"><strong>Step 22: Compare Logout Management Results Across Security Levels</strong></h3><ul id="98a45457-8171-83f7-aebc-018948a7935d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Review the HTTP responses captured in Burp Suite at <strong>Low, Medium, and High</strong> security levels.</li></ul><ul id="b3045457-8171-8312-b1f3-0103d7718b46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Compare whether the original authenticated session remains accessible after logout.</li></ul><table id="e4045457-8171-8273-b8cf-01fdc272f211" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="43545457-8171-8150-9fbd-e157a5306e8c" dir="ltr"><th id="MG[d" class="simple-table-header-color simple-table-header">Security Level</th><th id="UhJV" class="simple-table-header-color simple-table-header">Response After Logout</th><th id="cL;g" class="simple-table-header-color simple-table-header">Observed Result</th></tr></thead><tbody><tr id="43545457-8171-8140-9d4e-cd698ba2e91d" dir="ltr"><td id="MG[d" class="">Low (0)</td><td id="UhJV" class=""><code>200 OK</code></td><td id="cL;g" class="">Saved request returned a successful HTTP response; session persistence is suspected.</td></tr><tr id="43545457-8171-819c-8c49-fcb983f05f45" dir="ltr"><td id="MG[d" class="">Medium (1)</td><td id="UhJV" class=""><code>302 Found</code> → <code>login.php</code></td><td id="cL;g" class="">Session access denied.</td></tr><tr id="43545457-8171-8177-aaa3-cb5e583573eb" dir="ltr"><td id="MG[d" class="">High (2)</td><td id="UhJV" class=""><code>302 Found</code> → <code>login.php</code></td><td id="cL;g" class="">Session access denied.</td></tr></tbody></table><p id="a3545457-8171-82d1-af06-01bd45986a41" class="" dir="auto"><strong>Result:</strong> The old request received <code>200 OK</code> at Low security, whereas Medium and High redirected it to the login page. The screenshots establish these HTTP responses; confirming access to protected data would require checking the returned page content.</p><p id="c2e45457-8171-8273-9fac-812586c10406" class="" dir="auto">
+</p><h1 id="43545457-8171-8116-b39a-cc6870b29d04" class="" dir="auto"><strong>6. Results Analysis</strong></h1><h2 id="43545457-8171-81cf-8ae6-d713d2586f33" class="" dir="auto">6.1 Low Security Level (0)</h2><ul id="43545457-8171-819e-9ba2-d706e2c2f15c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Observed result:</strong> After logout, replaying the previously captured <code>GET /bWAPP/ba_logout.php</code> request with <code>security_level=0</code> returned <code>HTTP/1.1 200 OK</code>.</li></ul><ul id="43545457-8171-8126-b7e9-fde0507062bb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Explanation:</strong> The server returned a successful HTTP response rather than redirecting the saved request to the login page. This suggests a possible logout-management weakness, but the response body must be checked to confirm whether protected content was still accessible.</li></ul><h2 id="43545457-8171-812b-93b0-c19b8940c30f" class="" dir="auto">6.2 Medium Security Level (1)</h2><ul id="43545457-8171-811b-9d87-ce3ee9afd4d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Observed result:</strong> The saved request with <code>security_level=1</code> returned <code>HTTP/1.1 302 Found</code> and <code>Location: login.php</code> after logout.</li></ul><ul id="43545457-8171-8163-87b9-c4afd8ebd975" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Explanation:</strong> The server redirected the replayed request to the login page instead of serving the Logout Management page. This indicates that the old request was denied access in the tested Medium-security configuration.</li></ul><h2 id="43545457-8171-8122-8f72-c83078b382e4" class="" dir="auto">6.3 High Security Level (2)</h2><ul id="43545457-8171-811f-96e5-f20ddb314ebb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Observed result:</strong> Replaying the request with <code>security_level=2</code> after logout also returned <code>HTTP/1.1 302 Found</code> with <code>Location: login.php</code>.</li></ul><ul id="43545457-8171-81f5-a543-d7c2a950ac0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Explanation:</strong> As at Medium security, the server redirected the saved request to the login page. This supports the conclusion that the tested High-security request no longer provided authenticated access after logout.</li></ul><h2 id="43545457-8171-8131-872f-eec14a8c9f5b" class="" dir="auto">6.4 Overall Interpretation</h2><ul id="43545457-8171-818e-b203-d4d444c8279a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The same authenticated endpoint was tested at all three security levels using a saved request and its original session cookie.</li></ul><ul id="43545457-8171-8163-81de-d4c1858159d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Low:</strong> <code>200 OK</code>, indicating possible continued access.</li></ul><ul id="43545457-8171-815c-a582-ec6448c745d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Medium and High:</strong> <code>302 Found</code> redirecting to <code>login.php</code>, indicating that the replayed request was not allowed to access the page.</li></ul><ul id="43545457-8171-8114-ae67-f8c19c3e7846" class="bulleted-list" dir="auto"><li style="list-style-type:disc">These findings describe the observed HTTP responses only. They do not establish complete session invalidation across all application endpoints.</li></ul><p id="43545457-8171-8113-9aad-eca14021e78e" class="" dir="auto">
+</p><h1 id="6e445457-8171-8256-9b63-01f7810bbc01" class="" dir="auto"><strong>7. Payloads and Commands Used</strong></h1><h2 id="22b45457-8171-8317-928f-010f460215bb" class="" dir="auto">7.1 Authenticated HTTP Request</h2><ul id="90945457-8171-8273-a7b5-81913de6de9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Target endpoint:</strong> <code>GET /bWAPP/ba_logout.php</code>.</li></ul><ul id="43545457-8171-81c5-8f3a-f8113645d735" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Application login:</strong> <code>bee</code> / <code>bug</code> (the bWAPP lab credentials).</li></ul><ul id="43545457-8171-8164-9986-eae31a5eacf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Session identifier:</strong> <code>PHPSESSID</code>, captured while the user was authenticated.</li></ul><ul id="43545457-8171-8144-aace-fd727d6d8331" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The saved request was sent once before logout and replayed after logout to compare the responses. As a <code>GET</code> request, it did not contain a login form body.</li></ul><ul id="43545457-8171-81e1-b83a-c80dfff46103" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The request below is an illustrative format based on the Burp Suite captures. Replace the placeholders with the values from your own virtual machines and session.</li></ul><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2a845457-8171-820d-941c-814af08b4587" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">GET /bWAPP/ba_logout.php HTTP/1.1
+Host: &lt;bee-box-IP&gt;
+Cookie: PHPSESSID=&lt;session-id&gt;; security_level=0</code></pre><h2 id="c1545457-8171-83aa-8d35-01cf750c2742" class="" dir="auto">7.2 Security-Level and Session Cookies</h2><ul id="5e345457-8171-8222-84e0-81408827986e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>security_level=0</code> indicates <strong>Low</strong> security.</li></ul><ul id="f8645457-8171-8269-858d-8192c2afd3bf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>security_level=1</code> indicates <strong>Medium</strong> security.</li></ul><ul id="89245457-8171-8231-9954-01fd90094ff5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>security_level=2</code> indicates <strong>High</strong> security.</li></ul><ul id="20b45457-8171-8254-8778-81449e53017c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>PHPSESSID</code> holds the session identifier. Its value is specific to the active login session and should remain the same when replaying that session&#x27;s saved request after logout.</li></ul><ul id="a0c45457-8171-82d8-b1bc-81f302f9b1a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">The three security levels were tested in their respective authenticated sessions; differences in their post-logout responses were examined in Burp Suite Repeater.</li></ul><h2 id="93545457-8171-839d-ab9a-01ddb8f3ee85" class="" dir="auto">7.3 Tools and Commands Used</h2><ul id="e1145457-8171-8290-9dd2-81046f54ca4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Burp Suite Proxy → HTTP history:</strong> Located the authenticated <code>GET /bWAPP/ba_logout.php</code> request.</li></ul><ul id="1fb45457-8171-83b7-8305-014e0fa6f3a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Burp Suite Repeater:</strong> Replayed the saved request before and after logout, allowing the HTTP status and <code>Location</code> header to be compared.</li></ul><ul id="fa845457-8171-82a8-8608-81ea75d97f19" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>ip a</strong></code><strong>:</strong> Displayed the Kali Linux network interfaces and assigned IP address.</li></ul><ul id="67145457-8171-82ff-acac-81a942745438" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>ifconfig</strong></code><strong>:</strong> Displayed the Bee-Box network interfaces and assigned IP address.</li></ul><ul id="43545457-8171-8118-918d-f4b2758ed75b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code><strong>ping -c 4 &amp;lt;bee-box-IP&amp;gt;</strong></code><strong>:</strong> An optional connectivity check from Kali Linux to Bee-Box, useful for troubleshooting the lab network.</li></ul><p id="43545457-8171-81e6-a6b5-f6f86bc5e6e2" class="" dir="auto"><strong>Observed outcome:</strong> The saved request returned <code>200 OK</code> at Low security and <code>302 Found</code> with a redirect to <code>login.php</code> at Medium and High security.</p><p id="71245457-8171-834f-8808-811727f35cd5" class="" dir="auto">
+</p><h1 id="86945457-8171-83eb-9802-01a2e670f742" class="" dir="auto"><strong>8. Mitigation and Prevention</strong></h1><h2 id="4a545457-8171-83ff-94a7-81a7e162d151" class="" dir="auto">8.1 Overview</h2><ul id="1d345457-8171-824e-aa52-81ddc5209a4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Secure logout must prevent previously authenticated sessions from being used to access protected resources.</li></ul><ul id="35545457-8171-82ee-8d31-016845b83af0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Redirecting a browser to the login page is not sufficient unless the server also revokes the session.</li></ul><ul id="9cc45457-8171-82b5-8e22-81864a810bc2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Session security should be enforced consistently across all protected endpoints and security configurations.</li></ul><h2 id="73645457-8171-8334-93a5-011ed505b030" class="" dir="auto">8.2 Proper Server-Side Session Invalidation</h2><ul id="af245457-8171-82c8-a111-01bd33c32ace" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Invalidate the server-side session immediately when the user logs out.</li></ul><ul id="3c945457-8171-836c-9a6d-816a708e5ca4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Remove or revoke authentication-related session data so the previous <code>PHPSESSID</code> cannot authorize further requests.</li></ul><ul id="7c345457-8171-83bc-ad66-016781ba57d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify that replaying an authenticated request after logout no longer returns protected content.</li></ul><h2 id="35b45457-8171-8362-ad4c-018d83a1522f" class="" dir="auto">8.3 Secure Session Cookie Management</h2><ul id="11b45457-8171-824c-9ccd-01498dcc601a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Expire the session cookie during logout, while also invalidating the matching server-side session.</li></ul><ul id="90245457-8171-8230-99a7-018924c4c62c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use appropriate cookie attributes such as <strong>HttpOnly</strong>, <strong>Secure</strong> over HTTPS, and <strong>SameSite</strong> to reduce common session-related risks.</li></ul><ul id="0fc45457-8171-83bc-b2d2-8146c43b62bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Regenerate the session identifier after successful login or privilege changes to limit session fixation.</li></ul><h2 id="14645457-8171-8247-a22f-81bfb9d5f664" class="" dir="auto">8.4 Authentication Checks and Access Control</h2><ul id="43545457-8171-81ee-b78c-e1c150342243" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify that each protected page checks whether the current session is authenticated and authorized.</li></ul><ul id="43545457-8171-81e1-8e35-f9fb86a9990d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reject requests carrying expired, revoked, or otherwise invalid session identifiers.</li></ul><ul id="43545457-8171-8162-84e7-c30524611957" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Apply the same access checks to direct URLs, background requests, and endpoints accessed through saved requests.</li></ul><h2 id="43545457-8171-81d0-8331-c40a6961364d" class="" dir="auto">8.5 Session Timeout and Sensitive Data Protection</h2><ul id="43545457-8171-81d6-9754-daeab6dfde11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Configure inactivity and maximum session-lifetime limits appropriate to the application&#x27;s risk.</li></ul><ul id="43545457-8171-8128-bcd2-e06d129b8a7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Avoid caching sensitive authenticated pages where browser history or shared devices may expose information after logout.</li></ul><ul id="43545457-8171-8176-b612-ebb1e4604cd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Use HTTPS to protect session cookies and authentication traffic in transit.</li></ul><h2 id="43545457-8171-8149-9056-f7a7cbdf5706" class="" dir="auto">8.6 Security Testing and Monitoring</h2><ul id="43545457-8171-81be-95bb-c3e63c68c15b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Capture a request while logged in, log out, and replay the original request with the unchanged session identifier.</li></ul><ul id="43545457-8171-8175-bffb-dde097787364" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Confirm both the HTTP response and returned content, not just the status code, to determine whether protected information remains accessible.</li></ul><ul id="43545457-8171-81ce-b82d-ff370f4171fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Monitor unusual session reuse and repeat logout-validation tests after changes to authentication code.</li></ul><h2 id="43545457-8171-8154-af7d-fa8abbbb9e72" class="" dir="auto">8.7 Final Recommendation</h2><ul id="43545457-8171-81a1-a0f2-cf60d4ab96ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Combine immediate server-side session revocation, secure cookie handling, endpoint-level access checks, and session timeouts.</li></ul><ul id="43545457-8171-81c3-834d-f73aeceb94dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Treat any post-logout response returning protected content as a security finding requiring investigation and remediation.</li></ul><ul id="43545457-8171-8161-a331-e9578cf8962c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Verify session termination through repeatable tests at every supported security level and across relevant protected pages.</li></ul><p id="ed245457-8171-8261-b784-8106f1f608c4" class="" dir="auto">
+</p><h1 id="1da45457-8171-82ea-a128-812c3839655b" class="" dir="auto"><strong>9. Conclusion</strong></h1><h2 id="95345457-8171-8265-9a26-01524574fb09" class="" dir="auto">9.1 Summary of Findings</h2><p id="98545457-8171-834c-9d5d-01b9d5030fbf" class="" dir="auto">The <strong>Broken Authentication - Logout Management</strong> experiment compared saved authenticated requests in bWAPP at Low, Medium, and High security levels. After logout, the replayed request returned <code>HTTP/1.1 200 OK</code> at Low security, whereas Medium and High returned <code>HTTP/1.1 302 Found</code> with a redirect to <code>login.php</code>.</p><h2 id="e0b45457-8171-83d2-a8fa-012f2d177908" class="" dir="auto">9.2 Key Technical Outcomes</h2><p id="62e45457-8171-8377-8b83-816b710d7678" class="" dir="auto">Burp Suite Proxy was used to capture the authenticated <code>GET /bWAPP/ba_logout.php</code> request, and Burp Suite Repeater was used to resend it after logout. The observations show different handling of the old request across the three security levels, highlighting the importance of verifying session invalidation on the server.</p><h2 id="ab345457-8171-8214-95b2-812b8c62c7a3" class="" dir="auto">9.3 Limitations of the Assessment</h2><p id="43545457-8171-8116-950e-ea899185cc9c" class="" dir="auto">The testing was limited to the Logout Management endpoint in a deliberately vulnerable educational environment. A <code>200 OK</code> response at Low security suggests possible session persistence but does not, by itself, confirm that protected content remained accessible. The <code>302 Found</code> redirects at Medium and High show that the tested request was redirected, but do not prove that every endpoint or session-management control is secure.</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
